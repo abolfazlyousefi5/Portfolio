@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>صفحه پیدا نشد (۴۰۴) — ابوالفضل یوسفی</title>
 <meta name="robots" content="noindex, follow">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/ui-plus.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/ui-plus.css">
 <style>
   /* چیدمان دو زبان در صفحه‌ی ۴۰۴ */
   .err-block { display: flex; flex-direction: column; align-items: center; width: 100%; }
@@ -19,14 +19,35 @@
   #err-en .err-sub { direction: ltr; }
   #err-en .err-links { border-top: 0; padding-top: 0; margin-top: 26px; }
   #err-en .err-btn { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  #err-header-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; max-width: 72rem; margin: 0 auto; }
+  #err-brand { justify-self: start; }
+  #err-header-tools { justify-self: end; }
+  #err-lang-switch { display: flex; align-items: center; justify-self: center; gap: 10px; white-space: nowrap; font-size: 13px; }
+  #err-lang-switch button { background: transparent; border: 0; color: var(--muted); cursor: pointer; font: inherit; padding: 6px 4px; }
+  #err-lang-switch button:hover { color: var(--accent); }
+  body { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
+  main.err-wrap { flex: 1 0 auto; min-height: 0; }
+  body > footer { width: 100%; margin-top: auto; text-align: center; }
+  #err-en, .err-sep { display: none; }
+  .err-sep { border-top-color: var(--border); }
+  @media (max-width: 640px) {
+    #err-header-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand tools" "language language"; row-gap: 8px; }
+    #err-brand { grid-area: brand; }
+    #err-header-tools { grid-area: tools; }
+    #err-lang-switch { grid-area: language; justify-self: center; }
+  }
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
 <header class="border-b border-[#23262F] px-6 py-4">
-  <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
-    <a href="index.html" class="font-bold text-lg text-[#E5E7EB] no-underline">ابوالفضل یوسفی</a>
-    <div class="flex items-center gap-2">
+  <div id="err-header-row">
+    <a id="err-brand" href="/index.html" class="font-bold text-lg text-[#E5E7EB] no-underline">ابوالفضل یوسفی</a>
+    <nav id="err-lang-switch" aria-label="Choose language">
+      <button type="button" id="err-lang-fa">فارسی</button>
+      <button type="button" id="err-lang-en">English</button>
+    </nav>
+    <div id="err-header-tools" class="flex items-center gap-2">
       <button id="search-launch" aria-label="جستجو">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </button>
@@ -49,16 +70,16 @@
       <br>می‌توانی برگردی به خانه یا یکی از صفحه‌های زیر را ببینی.
     </p>
     <div class="err-btns">
-      <a href="index.html" class="err-btn err-primary">→ بازگشت به خانه</a>
-      <a href="projects.html" class="err-btn err-ghost">مشاهده پروژه‌ها</a>
+      <a href="/index.html" class="err-btn err-primary">→ بازگشت به خانه</a>
+      <a href="/projects.html" class="err-btn err-ghost">مشاهده پروژه‌ها</a>
     </div>
     <nav class="err-links" aria-label="صفحه‌های سایت">
-      <a href="index.html">خانه</a>
-      <a href="about.html">درباره من</a>
-      <a href="projects.html">پروژه‌ها</a>
-      <a href="blog.html">بلاگ</a>
-      <a href="resume.html">رزومه</a>
-      <a href="index.html#contact">تماس</a>
+      <a href="/index.html">خانه</a>
+      <a href="/about.html">درباره من</a>
+      <a href="/projects.html">پروژه‌ها</a>
+      <a href="/blog.html">بلاگ</a>
+      <a href="/resume.html">رزومه</a>
+      <a href="/index.html#contact">تماس</a>
     </nav>
   </section>
 
@@ -73,16 +94,16 @@
       <br>You can go back home, or take a look at one of the pages below.
     </p>
     <div class="err-btns">
-      <a href="en-index.html" class="err-btn err-primary">→ Back to home</a>
-      <a href="en-projects.html" class="err-btn err-ghost">View projects</a>
+      <a href="/en-index.html" class="err-btn err-primary">→ Back to home</a>
+      <a href="/en-projects.html" class="err-btn err-ghost">View projects</a>
     </div>
     <nav class="err-links" aria-label="Site pages">
-      <a href="en-index.html">Home</a>
-      <a href="en-about.html">About</a>
-      <a href="en-projects.html">Projects</a>
-      <a href="en-blog.html">Blog</a>
-      <a href="en-resume.html">Resume</a>
-      <a href="en-index.html#contact">Contact</a>
+      <a href="/en-index.html">Home</a>
+      <a href="/en-about.html">About</a>
+      <a href="/en-projects.html">Projects</a>
+      <a href="/en-blog.html">Blog</a>
+      <a href="/en-resume.html">Resume</a>
+      <a href="/en-index.html#contact">Contact</a>
     </nav>
   </section>
 
@@ -92,33 +113,37 @@
   © <span id="yr"></span> — ابوالفضل یوسفی · Abolfazl Yousefi
 </footer>
 
-<script src="js/ui-plus.js"></script>
+<script src="/js/ui-plus.js"></script>
 
 <script>
 /* سال جاری */
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-/* اگر مرورگر کاربر انگلیسی است، بخش انگلیسی را بالا می‌آورد
-   (صفحه‌ی ۴۰۴ در گیت‌هاب/ورسل فقط یک فایل است و از آدرس نمی‌شود زبان را فهمید) */
+/* Select a default language from browser settings; allow manual switching. */
 (function () {
-  try {
-    var lang = (navigator.language || navigator.userLanguage || "fa").toLowerCase();
-    if (lang.indexOf("fa") === 0) return;
+  var fa = document.getElementById("err-fa");
+  var en = document.getElementById("err-en");
+  var sep = document.querySelector(".err-sep");
+  var faButton = document.getElementById("err-lang-fa");
+  var enButton = document.getElementById("err-lang-en");
+  if (!fa || !en || !sep || !faButton || !enButton) return;
 
-    var main = document.querySelector(".err-wrap");
-    var fa = document.getElementById("err-fa");
-    var en = document.getElementById("err-en");
-    var sep = document.querySelector(".err-sep");
-    if (!main || !fa || !en || !sep) return;
+  function showLanguage(language) {
+    var isEnglish = language === "en";
+    fa.style.display = isEnglish ? "none" : "flex";
+    en.style.display = isEnglish ? "flex" : "none";
+    sep.style.display = "none";
+    document.documentElement.lang = isEnglish ? "en" : "fa";
+    document.documentElement.dir = isEnglish ? "ltr" : "rtl";
+    document.title = isEnglish
+      ? "Page not found (404) — Abolfazl Yousefi"
+      : "صفحه پیدا نشد (۴۰۴) — ابوالفضل یوسفی";
+  }
 
-    main.appendChild(en);   /* English first */
-    main.appendChild(sep);
-    main.appendChild(fa);   /* Persian below */
-
-    document.documentElement.lang = "en";
-    document.documentElement.dir = "ltr";
-    document.title = "Page not found (404) — Abolfazl Yousefi";
-  } catch (e) {}
+  var browserLanguage = (navigator.language || navigator.userLanguage || "fa").toLowerCase();
+  showLanguage(browserLanguage.indexOf("fa") === 0 ? "fa" : "en");
+  faButton.addEventListener("click", function () { showLanguage("fa"); });
+  enButton.addEventListener("click", function () { showLanguage("en"); });
 })();
 </script>
 
