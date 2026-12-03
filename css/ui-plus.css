@@ -1009,6 +1009,11 @@ mark.sr-hit {
 }
 .hr-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #78dfc2; box-shadow: 0 0 0 5px #78dfc222; }
 .hr-hello { margin: 0 0 5px; color: #A5AFBD; font-size: 17px; font-weight: 600; }
+.hr-hello span { color: #FF7148; }
+.hr-typing-line { min-height: 1.6em; margin: 0 0 8px; color: #E5EAF0; font-size: clamp(17px, 2.3vw, 23px); line-height: 1.6; font-weight: 700; }
+#home .hr-typing-line .typing-effect { display: inline; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: start; }
+#home .hr-typing-line .typing-cursor { color: #FF6A3D; }
+html[lang="en"] #home .hr-typing-line .typing-effect { direction: ltr; text-align: left; }
 .hr-title { margin: 0; color: #F3F5F8; font-size: clamp(36px, 5vw, 54px); line-height: 1.35; font-weight: 900; letter-spacing: -.5px; }
 .hr-title span { color: #FF7148; }
 .hr-role { margin: 8px 0 12px; color: #FFC3A7; font-size: 18px; font-weight: 700; text-align: start; }
@@ -1048,6 +1053,7 @@ mark.sr-hit {
   .hr-copy { width: 100%; }
   .hr-eyebrow { margin-bottom: 12px; }
   .hr-hello { font-size: 15px; }
+  .hr-typing-line { margin-bottom: 7px; font-size: 18px; }
   .hr-title { font-size: clamp(32px, 8vw, 39px); }
   .hr-role { margin: 7px 0 9px; font-size: 16px; text-align: center; }
   .hr-role { margin-bottom: 2px; }
