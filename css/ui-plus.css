@@ -979,3 +979,12 @@ mark.sr-hit {
     left: -1.35mm !important;
   }
 }
+/* Keep the main site navigation visible while scrolling on phones. */
+@media screen and (max-width: 768px) {
+  body > header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg, #181C23);
+  }
+}
