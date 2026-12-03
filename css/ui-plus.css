@@ -1012,6 +1012,8 @@ mark.sr-hit {
 .hr-title { margin: 0; color: #F3F5F8; font-size: clamp(36px, 5vw, 54px); line-height: 1.35; font-weight: 900; letter-spacing: -.5px; }
 .hr-title span { color: #FF7148; }
 .hr-role { margin: 8px 0 12px; color: #FFC3A7; font-size: 18px; font-weight: 700; text-align: start; }
+.hr-role { margin-bottom: 2px; }
+.hr-location { margin: 0 0 12px; color: #A5AFBD; font-size: 12px; line-height: 1.6; }
 .hr-description { max-width: 520px; margin: 0 0 19px; color: #AEB8C5; font-size: 14px; line-height: 2; }
 .hr-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 9px; }
 .hr-button { min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 11px; text-decoration: none; font-size: 13px; font-weight: 700; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
@@ -1048,6 +1050,8 @@ mark.sr-hit {
   .hr-hello { font-size: 15px; }
   .hr-title { font-size: clamp(32px, 8vw, 39px); }
   .hr-role { margin: 7px 0 9px; font-size: 16px; text-align: center; }
+  .hr-role { margin-bottom: 2px; }
+  .hr-location { margin-bottom: 9px; }
   .hr-description { margin: 0 auto 16px; font-size: 13px; }
   .hr-actions { justify-content: center; gap: 8px; }
   .hr-button { min-height: 42px; padding: 0 13px; font-size: 12px; }
