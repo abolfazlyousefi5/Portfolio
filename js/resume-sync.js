@@ -7,8 +7,12 @@
   function sectionByTitle(root,rx){return Array.prototype.find.call(root.querySelectorAll(':scope > section'),function(x){var h=x.querySelector('h2');return h&&rx.test(h.textContent);});}
   function tagList(box,items){if(!box)return;box.textContent='';items.forEach(function(t){var e=document.createElement('span');e.className=box.classList.contains('tag-cloud')?'tag':'chip';e.textContent=t;box.appendChild(e);});}
   function render(d){var s=d.settings||{};var main=document.querySelector('.main'),side=document.querySelector('.side');if(!main||!side)return;
-    var title=val(s,'site_title','site_title_en');if(title)document.title=title;
-    var meta=document.querySelector('meta[name="description"]'),md=val(s,'meta_description','meta_description_en');if(meta&&md)meta.setAttribute('content',md);
+    var resumeName=val(s,'full_name','full_name_en'),resumeRole=val(s,'resume_role','resume_role_en');
+    var resumeTitle=en?(resumeName+' | '+resumeRole+' Resume'):(resumeName+' | '+resumeRole+' — رزومه');
+    if(resumeName||resumeRole){document.title=resumeTitle;var ogTitle=document.querySelector('meta[property="og:title"]'),twitterTitle=document.querySelector('meta[name="twitter:title"]');if(ogTitle)ogTitle.setAttribute('content',resumeTitle);if(twitterTitle)twitterTitle.setAttribute('content',resumeTitle);}
+    var md=val(s,'resume_summary','resume_summary_en'),meta=document.querySelector('meta[name="description"]');
+    if(meta&&md)meta.setAttribute('content',md);
+    if(md){var ogDescription=document.querySelector('meta[property="og:description"]'),twitterDescription=document.querySelector('meta[name="twitter:description"]');if(ogDescription)ogDescription.setAttribute('content',md);if(twitterDescription)twitterDescription.setAttribute('content',md);}
     var heading=main.querySelector('.head h1'),fullName=val(s,'full_name','full_name_en');if(heading&&fullName){var cut=fullName.lastIndexOf(' '),accent=document.createElement('span');accent.textContent=cut>=0?fullName.slice(cut+1):fullName;heading.textContent='';if(cut>=0)heading.appendChild(document.createTextNode(fullName.slice(0,cut+1)));heading.appendChild(accent);}
     text(main.querySelector('.head .role'),val(s,'resume_role','resume_role_en'));
     text(main.querySelector('.head .sub'),val(s,'resume_sub','resume_sub_en'));
