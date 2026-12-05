@@ -26,32 +26,95 @@
     "contact_fallback_fa": "ایمیلت باز شد — فقط دکمه‌ی «ارسال» رو بزن تا پیام برسه.",
     "contact_fallback_en": "Your email app is opening — just press Send to finish.",
     "full_name_en": "Abolfazl Yousefi",
-    "address_en": "Mashhad, Iran"
+    "address_en": "Mashhad, Iran",
+    "site_title_en": "Abolfazl Yousefi | Python Backend Developer — Portfolio",
+    "meta_description_en": "Abolfazl Yousefi — Python backend developer portfolio, projects, résumé and contact information.",
+    "home_location": "مشهد، ایران",
+    "home_location_en": "Mashhad, Iran",
+    "tech_line_en": "HTML5\nCSS\nPython\nMySQL\nGit\nGitHub",
+    "about_page_intro": "کمی از خودم، مهارت‌ها و مسیری که می‌روم",
+    "about_page_intro_en": "A little about me, my skills and the road I am on",
+    "about_journey_1": "شروع از پایتون و تمرین با پروژه‌های کوچک واقعی — از تایمر و مولد پسورد تا رمزنگاری.",
+    "about_journey_1_en": "Starting from Python and practising on small, real projects — from a timer and password generator to encryption tools.",
+    "about_journey_2": "MySQL و طراحی جدول‌ها؛ ساختن سیستم مدیریت بانک و تمرین کارهای واقعی با داده.",
+    "about_journey_2_en": "MySQL and table design; building a bank management system and practising real work with data.",
+    "about_journey_3": "هدف بعدی: ساخت API واقعی، اتصال به دیتابیس و تحویل سرویسی که کار می‌کند.",
+    "about_journey_3_en": "Next goal: build a real API, connect it to a database and ship a service that actually works.",
+    "about_value_1": "کد خوانا مهم‌تر از کد کوتاه است",
+    "about_value_1_en": "Readable code matters more than short code",
+    "about_value_2": "هر روز یک قدم کوچک ولی واقعی",
+    "about_value_2_en": "One small but real step every day",
+    "about_value_3": "پروژه‌ی تمام‌شده بهتر از پروژه‌ی کامل",
+    "about_value_3_en": "A finished project beats a perfect project",
+    "about_cta": "پروژه‌ها را ببین یا رزومه‌ام را بردار.",
+    "about_cta_en": "Take a look at my projects or grab my resume.",
+    "projects_page_intro": "نمونه‌کارها و چیزهایی که با پایتون و وب ساخته‌ام",
+    "projects_page_intro_en": "Selected work and things I have built with Python and the web",
+    "blog_page_intro": "چیزهایی که یاد می‌گیرم و می‌نویسم",
+    "blog_page_intro_en": "Things I learn and write down",
+    "contact_form_title": "یک پیام برایم بفرست",
+    "contact_form_title_en": "Send me a message",
+    "contact_form_intro": "اگر درباره همکاری، پروژه‌ها یا فرصت‌های کاری سؤالی داری، خوشحال می‌شوم پیام تو را بخوانم.",
+    "contact_form_intro_en": "If you have a question about collaboration, projects or job opportunities, I would be glad to read your message.",
+    "footer_follow": "من را در شبکه‌های اجتماعی دنبال کنید",
+    "footer_follow_en": "Follow me on social media",
+    "footer_credit": "طراحی و توسعه توسط خودم",
+    "footer_credit_en": "Designed and developed by me",
+    "resume_summary": "من یک کارآموز بک‌اند با تمرکز روی پایتون هستم. این روزها در حال یادگیری ساخت API، کار با دیتابیس و اصول نوشتن کد تمیزم و سعی می‌کنم با پروژه‌های کوچک مهارت‌هایم را تقویت کنم. هدفم این است که کم‌کم وارد تیم‌های حرفه‌ای بشوم و روی پروژه‌های واقعی کار کنم.",
+    "resume_summary_en": "I am a backend intern focused on Python. Right now I am learning how to build APIs, work with databases and write clean code, and I keep improving my skills through small projects. My goal is to join a professional team step by step and work on real products.",
+    "resume_role": "برنامه‌نویس بک‌اند پایتون",
+    "resume_role_en": "Python Backend Developer",
+    "resume_sub": "Python Backend Developer · کارآموز بک‌اند · علاقه‌مند به دیتابیس و بک‌اند",
+    "resume_sub_en": "Backend intern · Backend & database enthusiast · Mashhad, Iran",
+    "resume_learning_fa": "MySQL پیشرفته\nGit پیشرفته\nREST API\nتست‌نویسی\nدیتابیس\nLinux",
+    "resume_learning_en": "Advanced MySQL\nAdvanced Git\nREST API\nTesting\nDatabases\nLinux",
+    "resume_languages_fa": "فارسی|زبان مادری\nانگلیسی|متوسط — مطالعه‌ی مستندات فنی",
+    "resume_languages_en": "Persian|Native\nEnglish|Intermediate — technical documentation",
+    "resume_status_fa": "سربازی|معاف\nتأهل|مجرد",
+    "resume_status_en": "Military service|Exempt\nMarital status|Single",
+    "resume_education_title": "سیکل مهندسی کامپیوتر",
+    "resume_education_title_en": "Computer Engineering — Associate / Diploma cycle",
+    "resume_education_desc": "در حال تحصیل · تمرکز بر برنامه‌نویسی، ساختمان داده و پایگاه داده",
+    "resume_education_desc_en": "Currently studying · Focus on programming, data structures and databases",
+    "resume_capabilities_fa": "ساخت API با پایتون\nطراحی دیتابیس MySQL\nاعتبارسنجی و امنیت فرم\nساخت پنل مدیریت\nرابط کاربری ریسپانسیو\nنسخه‌گذاری با Git",
+    "resume_capabilities_en": "Building APIs with Python\nMySQL database design\nForm validation & security\nAdmin panel development\nResponsive UI\nGit version control",
+    "resume_skills_fa": "پایتون (Python)|55\nHTML / CSS|70\nMySQL|50\nGit / GitHub|60\nMySQL|40\nJavaScript|40",
+    "resume_skills_en": "Python|55\nHTML / CSS|70\nMySQL|50\nGit / GitHub|60\nMySQL|40\nJavaScript|40",
+    "not_found_title_fa": "این صفحه پیدا نشد",
+    "not_found_title_en": "This page wasn't found",
+    "not_found_message_fa": "آدرسی که باز کردی وجود ندارد یا جابه‌جا شده است.",
+    "not_found_message_en": "The page you opened does not exist or has moved."
   },
   "skills": [
     {
       "name": "HTML",
-      "level": 70
+      "level": 70,
+      "name_en": "HTML"
     },
     {
       "name": "CSS",
-      "level": 25
+      "level": 25,
+      "name_en": "CSS"
     },
     {
       "name": "Python",
-      "level": 35
+      "level": 35,
+      "name_en": "Python"
     },
     {
       "name": "MySQL",
-      "level": 20
+      "level": 20,
+      "name_en": "MySQL"
     },
     {
       "name": "Git",
-      "level": 25
+      "level": 25,
+      "name_en": "Git"
     },
     {
       "name": "GitHub",
-      "level": 70
+      "level": 70,
+      "name_en": "GitHub"
     }
   ],
   "projects": [
@@ -67,7 +130,15 @@
         "JavaScript",
         "Python"
       ],
-      "url": "https://github.com/abolfazlyousefi5/Portfolio"
+      "url": "https://github.com/abolfazlyousefi5/Portfolio",
+      "tags_en": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Python"
+      ],
+      "resume_description": "طراحی و پیاده‌سازی صفحه‌ی رزومه‌ی شخصی ریسپانسیو با HTML، CSS و JavaScript — همراه با پنل مدیریت و فرم تماس واقعی متصل به Google Apps Script.",
+      "resume_description_en": "Responsive personal resume site built with HTML, CSS and JavaScript — plus a working contact form connected to Google Apps Script."
     },
     {
       "id": 2,
@@ -79,7 +150,13 @@
         "Python",
         "MySQL"
       ],
-      "url": "https://github.com/abolfazlyousefi5/Bank-App"
+      "url": "https://github.com/abolfazlyousefi5/Bank-App",
+      "tags_en": [
+        "Python",
+        "MySQL"
+      ],
+      "resume_description": "پیاده‌سازی بک‌اند شبیه‌ساز سیستم مدیریت بانک با پایتون و MySQL (شامل مدیریت مشتری، حساب و تراکنش).",
+      "resume_description_en": "Backend for a bank management simulator in Python and MySQL — customers, accounts and transactions."
     },
     {
       "id": 3,
@@ -90,7 +167,12 @@
       "tags": [
         "Python"
       ],
-      "url": "https://github.com/abolfazlyousefi5/password-generator"
+      "url": "https://github.com/abolfazlyousefi5/password-generator",
+      "tags_en": [
+        "Python"
+      ],
+      "resume_description": "ابزار تولید پسوردهای تصادفی و امن با تنظیم طول، حروف، اعداد و کاراکترهای ویژه.",
+      "resume_description_en": "Generates secure random passwords with configurable length, letters, digits and special characters."
     },
     {
       "id": 4,
@@ -101,7 +183,12 @@
       "tags": [
         "Python"
       ],
-      "url": "https://github.com/abolfazlyousefi5/python-timer"
+      "url": "https://github.com/abolfazlyousefi5/python-timer",
+      "tags_en": [
+        "Python"
+      ],
+      "resume_description": "ابزار تایمر ساده با پایتون برای شمارش معکوس.",
+      "resume_description_en": "A simple Python countdown timer."
     },
     {
       "id": 5,
@@ -112,7 +199,12 @@
       "tags": [
         "Python"
       ],
-      "url": "https://github.com/abolfazlyousefi5/mini-encrypt-decrypt"
+      "url": "https://github.com/abolfazlyousefi5/mini-encrypt-decrypt",
+      "tags_en": [
+        "Python"
+      ],
+      "resume_description": "ابزار خط فرمان برای رمزنگاری و رمزگشایی متن‌ها و فایل‌ها با استفاده از الگوریتم‌های ساده.",
+      "resume_description_en": "Command-line tool to encrypt and decrypt text and files using simple algorithms."
     },
     {
       "id": 6,
@@ -123,7 +215,12 @@
       "tags": [
         "Python"
       ],
-      "url": "https://github.com/abolfazlyousefi5/rock-paper-scissors-game"
+      "url": "https://github.com/abolfazlyousefi5/rock-paper-scissors-game",
+      "tags_en": [
+        "Python"
+      ],
+      "resume_description": "بازی کلاسیک با انتخاب تصادفی کامپیوتر، اعتبارسنجی ورودی کاربر، تعیین برنده و امکان خروج با دستور exit.",
+      "resume_description_en": "Classic game with random computer choice, input validation, winner detection and an exit command."
     }
   ],
   "posts": [
