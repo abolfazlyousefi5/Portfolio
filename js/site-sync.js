@@ -48,15 +48,42 @@
   function applySite(s) {
     if (!s) return;
 
-    if (s.site_title && !IS_EN) document.title = s.site_title;
+    var title = pick(s, "site_title", "site_title_en");
+    if (title) document.title = title;
 
     var md = document.querySelector('meta[name="description"]');
-    if (md && s.meta_description && !IS_EN) md.setAttribute("content", s.meta_description);
+    var description = pick(s, "meta_description", "meta_description_en");
+    if (md && description) md.setAttribute("content", description);
 
-    if (!IS_EN && s.full_name) {
+    var textNodes = document.querySelectorAll("[data-site-text]");
+    textNodes.forEach(function (el) {
+      var key = el.getAttribute("data-site-text");
+      var val = s[key];
+      if (val !== undefined && val !== null && String(val).trim()) el.textContent = val;
+    });
+
+    document.querySelectorAll("[data-site-stat]").forEach(function (el) {
+      var key = el.getAttribute("data-site-stat") === "projects" ? "stat_projects" : "stat_months";
+      var value = s[key];
+      if (value === undefined || value === null || String(value).trim() === "") return;
+      var rendered = String(value);
+      if (IS_EN) rendered = rendered.replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); });
+      var child = el.querySelector("span");
+      if (child) {
+        for (var n = el.firstChild; n; n = n.nextSibling) {
+          if (n.nodeType === 3) { n.nodeValue = rendered; return; }
+        }
+        el.insertBefore(document.createTextNode(rendered), child);
+      } else {
+        el.textContent = rendered + "+";
+      }
+    });
+
+    var siteName = pick(s, "full_name", "full_name_en");
+    if (siteName) {
       var nameEl = document.querySelector("header .site-name") ||
                    document.querySelector("header > div > div");
-      if (nameEl) nameEl.textContent = s.full_name;
+      if (nameEl) nameEl.textContent = siteName;
     }
 
     if (!IS_EN) {
@@ -78,40 +105,39 @@
       }
     }
 
-    var techWrap = document.querySelector("#home .flex.space-x-6");
-    if (techWrap && s.tech_line) {
-      var tech = String(s.tech_line).split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+    var techSrc = pick(s, "tech_line", "tech_line_en");
+    var tech = techSrc ? String(techSrc).split("\n").map(function (x) { return x.trim(); }).filter(Boolean) : [];
+    var techWrap = document.querySelector("[data-site-tech]");
+    if (techWrap && tech.length) {
       var want = tech.join("|");
       if (techWrap.getAttribute("data-sig") !== want) {
         techWrap.setAttribute("data-sig", want);
-        techWrap.innerHTML = tech.map(function (t) { return "<span>" + t + "</span>"; }).join("");
+        techWrap.textContent = "";
+        tech.forEach(function (t, i) {
+          var chip = document.createElement("span");
+          chip.className = "hr-chip" + (i === 0 ? " hr-chip-featured" : "");
+          chip.textContent = t;
+          techWrap.appendChild(chip);
+        });
+      }
+    }
+    var legacyTechWrap = document.querySelector("#home .flex.space-x-6");
+    if (legacyTechWrap && tech.length) {
+      var legacySig = tech.join("|");
+      if (legacyTechWrap.getAttribute("data-sig") !== legacySig) {
+        legacyTechWrap.setAttribute("data-sig", legacySig);
+        legacyTechWrap.textContent = "";
+        tech.forEach(function (t) {
+          var span = document.createElement("span");
+          span.textContent = t;
+          legacyTechWrap.appendChild(span);
+        });
       }
     }
 
     var about = document.querySelector("#about p");
     var ab = pick(s, "about_text", "about_text_en");
     if (about && ab && about.textContent.trim() !== String(ab).trim()) about.textContent = ab;
-
-    function setStat(labelText, value) {
-      if (!value) return;
-      var labels = document.querySelectorAll("#about .flex.space-x-12 > div > div:last-child"); 
-      for (var i = 0; i < labels.length; i++) {
-        var el = labels[i];
-        if (el.children.length > 0) continue;
-        if (el.textContent.trim().indexOf(labelText) === -1) continue;
-        var num = el.previousElementSibling;
-        if (!num) continue;
-        var plus = num.querySelector("span");
-        if (plus && num.firstChild && num.firstChild.nodeType === 3) num.firstChild.nodeValue = String(value);
-        else num.textContent = value;
-        return;
-      }
-    }
-    setStat("Project", s.stat_projects);
-    setStat("پروژه", s.stat_projects);
-    setStat("Month", s.stat_months);
-    setStat("ماه تجربه", s.stat_months);
-    setStat("ماه", s.stat_months);
 
     document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
       if (s.email) { a.setAttribute("href", "mailto:" + s.email); a.textContent = s.email; }
@@ -184,7 +210,7 @@
     if (tagBox) {
       tagBox.className = "flex flex-wrap";
       tagBox.style.gap = "8px";
-      var tags = p.tags || [];
+      var tags = pick(p, "tags", "tags_en") || p.tags || [];
       var sig = JSON.stringify(tags);
       if (tagBox.dataset.sig !== sig) {
         tagBox.dataset.sig = sig;
@@ -234,27 +260,26 @@
 
   /* ---------- مهارت‌ها ---------- */
   function applySkills(list) {
-    if (!list || !list.length) return;
+    if (!Array.isArray(list) || !list.length) return;
     var wrap = document.querySelector(".skills-wrapper");
     if (!wrap) return;
-    list.forEach(function (sk) {
-      var name = String(sk.name || "").trim().toLowerCase();
+    var sig = JSON.stringify(list.map(function (sk) { return [sk.name, sk.name_en, sk.level]; }));
+    if (wrap.getAttribute("data-skills-sig") === sig) return;
+    wrap.setAttribute("data-skills-sig", sig);
+    wrap.textContent = "";
+    list.forEach(function (sk, index) {
+      var name = pick(sk, "name", "name_en") || sk.name || "";
+      var level = Math.max(0, Math.min(100, Number(sk.level) || 0));
       if (!name) return;
-      wrap.querySelectorAll("div").forEach(function (row) {
-        var nameEl = row.querySelector("span:first-child");
-        if (!nameEl) return;
-        if (nameEl.textContent.trim().toLowerCase() !== name) return;
-        var pct = row.querySelector(".skill-pct");
-        if (!pct) {
-          var spans = row.querySelectorAll("span");
-          for (var i = 0; i < spans.length; i++) {
-            if (/^\d+\s*%$/.test(spans[i].textContent.trim())) { pct = spans[i]; break; }
-          }
-        }
-        if (pct) pct.textContent = sk.level + "%";
-        var fill = row.querySelector(".skill-bar-fill, i, .bar");
-        if (fill) fill.style.width = sk.level + "%";
-      });
+      var row = document.createElement("div");
+      var top = document.createElement("div");
+      top.className = "flex items-center justify-between mb-1 text-sm";
+      var nm = document.createElement("span"); nm.className = "text-[#E5E7EB]"; nm.textContent = name;
+      var pct = document.createElement("span"); pct.className = "text-[#FF6A3D] font-semibold"; pct.textContent = level + "%";
+      top.appendChild(nm); top.appendChild(pct);
+      var track = document.createElement("div"); track.className = "w-full bg-[#23262F] rounded-full h-2";
+      var fill = document.createElement("div"); fill.className = "bg-[#FF6A3D] h-2 rounded-full skill-bar-fill"; fill.style.width = level + "%";
+      track.appendChild(fill); row.appendChild(top); row.appendChild(track); wrap.appendChild(row);
     });
   }
 
