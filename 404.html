@@ -147,5 +147,17 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 })();
 </script>
 
+
+<script>
+fetch("/data.json?404=" + Date.now(), {cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+  if(!d||!d.settings)return;var s=d.settings;
+  var fa=document.querySelector("#err-fa .err-ttl"), en=document.querySelector("#err-en .err-ttl");
+  var fm=document.querySelector("#err-fa .err-sub"), em=document.querySelector("#err-en .err-sub");
+  if(fa&&s.not_found_title_fa)fa.textContent=s.not_found_title_fa;
+  if(en&&s.not_found_title_en)en.textContent=s.not_found_title_en;
+  if(fm&&s.not_found_message_fa)fm.textContent=s.not_found_message_fa;
+  if(em&&s.not_found_message_en)em.textContent=s.not_found_message_en;
+}).catch(function(){});
+</script>
 </body>
 </html>
