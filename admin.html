@@ -242,8 +242,20 @@
         </div>
 
         <div class="field">
-          <label>خلاصه (در لیست بلاگ و پیش‌نمایش لینک دیده می‌شود)</label>
+          <label>خلاصه — فارسی</label>
           <textarea id="b-excerpt" rows="2" placeholder="یک یا دو جمله که خواننده را ترغیب کند بخواند."></textarea>
+        </div>
+        <div class="field" dir="ltr">
+          <label>Post title — English</label>
+          <input type="text" id="b-title-en" />
+        </div>
+        <div class="field" dir="ltr">
+          <label>Excerpt — English</label>
+          <textarea id="b-excerpt-en" rows="2"></textarea>
+        </div>
+        <div class="field" dir="ltr">
+          <label>Tags — English (comma-separated)</label>
+          <input type="text" id="b-tags-en" />
         </div>
 
         <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start">
@@ -258,7 +270,11 @@
         </div>
 
         <div class="field">
-          <label>پیش‌نمایش زنده</label>
+          <label>متن پست — English (Markdown)</label>
+          <textarea id="b-content-en" rows="18" dir="ltr" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.85;text-align:left"></textarea>
+        </div>
+        <div class="field">
+          <label>پیش‌نمایش زنده — فارسی</label>
           <div id="b-preview" style="border:1px solid var(--line,#2A2E38);border-radius:10px;padding:16px 18px;background:var(--bg2,#12161C);max-height:470px;overflow:auto;line-height:2;font-size:13.5px"></div>
         </div>
         </div>
@@ -370,6 +386,26 @@
   var GAS = "https://script.google.com/macros/s/AKfycbyz7C8V7zp74RDJmi4X-lWhSEb06QmgxxF0-UKoAa4wcZyZLC8OdfaCsqlB25K9wqMk/exec";
   var GAS_KEY = "ay-2026-panel";
   var TOKEN_KEY = "gh_pat_portfolio";
+
+  // Fallback values keep new fields visible when loading an older data.json.
+  var DEFAULT_SETTINGS = {"about_text":"من یک کارآموز بک‌اند با تمرکز روی پایتون هستم. این روزها در حال یادگیری ساخت API، کار با دیتابیس و اصول نوشتن کد تمیزم و سعی می‌کنم با پروژه‌های کوچک مهارت‌هام رو تقویت کنم. هدفم اینه که کم‌کم وارد تیم‌های حرفه‌ای بشم و روی پروژه‌های واقعی کار کنم.","about_text_en":"I am a backend intern focused on Python. I keep sharpening my skills with small projects and my goal is to join a professional team.","address":"مشهد ، ایران","email":"abolfazl.yousefi.dev@gmail.com","full_name":"ابوالفضل یوسفی","github":"https://github.com/abolfazlyousefi5","headline":"برنامه نویس پایتون","headline_en":"Python Backend Developer","instagram":"https://instagram.com/py_.y5","linkedin":"https://www.linkedin.com/in/abolfazl-yousefi-65652344a/","meta_description":"وبسایت شخصی ابوالفضل یوسفی، برنامه‌نویس و کارآموز بک‌اند با پایتون","site_title":"وبسایت شخصی ابوالفضل یوسفی","stat_months":"۶","stat_projects":"۶","tech_line":"HTML5\nCSS\nPython\nMySQL\nGit\nGitHub","telegram":"https://t.me/abolfazl_yousefi02","typing_texts":"من ابوالفضل هستم\nکارآموز بک‌اند با پایتون\nعلاقه‌مند به بک‌اند و دیتابیس\nدر مسیر یادگیری و ساختن پروژه‌های واقعی","typing_texts_en":"I am Abolfazl\nPython backend developer\nBackend & database enthusiast\nLearning by building real projects","whatsapp":"989917672214","contact_ok_fa":"پیامت رسید ✓ — جوابت رو تا چند روز آینده با ایمیل می‌دم.","contact_ok_en":"Message sent ✓ — I'll reply to you by email soon.","contact_fallback_fa":"ایمیلت باز شد — فقط دکمه‌ی «ارسال» رو بزن تا پیام برسه.","contact_fallback_en":"Your email app is opening — just press Send to finish.","full_name_en":"Abolfazl Yousefi","address_en":"Mashhad, Iran","site_title_en":"Abolfazl Yousefi | Python Backend Developer — Portfolio","meta_description_en":"Abolfazl Yousefi — Python backend developer portfolio, projects, résumé and contact information.","home_location":"مشهد، ایران","home_location_en":"Mashhad, Iran","tech_line_en":"HTML5\nCSS\nPython\nMySQL\nGit\nGitHub","about_page_intro":"کمی از خودم، مهارت‌ها و مسیری که می‌روم","about_page_intro_en":"A little about me, my skills and the road I am on","about_journey_1":"شروع از پایتون و تمرین با پروژه‌های کوچک واقعی — از تایمر و مولد پسورد تا رمزنگاری.","about_journey_1_en":"Starting from Python and practising on small, real projects — from a timer and password generator to encryption tools.","about_journey_2":"MySQL و طراحی جدول‌ها؛ ساختن سیستم مدیریت بانک و تمرین کارهای واقعی با داده.","about_journey_2_en":"MySQL and table design; building a bank management system and practising real work with data.","about_journey_3":"هدف بعدی: ساخت API واقعی، اتصال به دیتابیس و تحویل سرویسی که کار می‌کند.","about_journey_3_en":"Next goal: build a real API, connect it to a database and ship a service that actually works.","about_value_1":"کد خوانا مهم‌تر از کد کوتاه است","about_value_1_en":"Readable code matters more than short code","about_value_2":"هر روز یک قدم کوچک ولی واقعی","about_value_2_en":"One small but real step every day","about_value_3":"پروژه‌ی تمام‌شده بهتر از پروژه‌ی کامل","about_value_3_en":"A finished project beats a perfect project","about_cta":"پروژه‌ها را ببین یا رزومه‌ام را بردار.","about_cta_en":"Take a look at my projects or grab my resume.","projects_page_intro":"نمونه‌کارها و چیزهایی که با پایتون و وب ساخته‌ام","projects_page_intro_en":"Selected work and things I have built with Python and the web","blog_page_intro":"چیزهایی که یاد می‌گیرم و می‌نویسم","blog_page_intro_en":"Things I learn and write down","contact_form_title":"یک پیام برایم بفرست","contact_form_title_en":"Send me a message","contact_form_intro":"اگر درباره همکاری، پروژه‌ها یا فرصت‌های کاری سؤالی داری، خوشحال می‌شوم پیام تو را بخوانم.","contact_form_intro_en":"If you have a question about collaboration, projects or job opportunities, I would be glad to read your message.","footer_follow":"من را در شبکه‌های اجتماعی دنبال کنید","footer_follow_en":"Follow me on social media","footer_credit":"طراحی و توسعه توسط خودم","footer_credit_en":"Designed and developed by me","resume_summary":"من یک کارآموز بک‌اند با تمرکز روی پایتون هستم. این روزها در حال یادگیری ساخت API، کار با دیتابیس و اصول نوشتن کد تمیزم و سعی می‌کنم با پروژه‌های کوچک مهارت‌هایم را تقویت کنم. هدفم این است که کم‌کم وارد تیم‌های حرفه‌ای بشوم و روی پروژه‌های واقعی کار کنم.","resume_summary_en":"I am a backend intern focused on Python. Right now I am learning how to build APIs, work with databases and write clean code, and I keep improving my skills through small projects. My goal is to join a professional team step by step and work on real products.","resume_role":"برنامه‌نویس بک‌اند پایتون","resume_role_en":"Python Backend Developer","resume_sub":"Python Backend Developer · کارآموز بک‌اند · علاقه‌مند به دیتابیس و بک‌اند","resume_sub_en":"Backend intern · Backend & database enthusiast · Mashhad, Iran","resume_learning_fa":"MySQL پیشرفته\nGit پیشرفته\nREST API\nتست‌نویسی\nدیتابیس\nLinux","resume_learning_en":"Advanced MySQL\nAdvanced Git\nREST API\nTesting\nDatabases\nLinux","resume_languages_fa":"فارسی|زبان مادری\nانگلیسی|متوسط — مطالعه‌ی مستندات فنی","resume_languages_en":"Persian|Native\nEnglish|Intermediate — technical documentation","resume_status_fa":"سربازی|معاف\nتأهل|مجرد","resume_status_en":"Military service|Exempt\nMarital status|Single","resume_education_title":"سیکل مهندسی کامپیوتر","resume_education_title_en":"Computer Engineering — Associate / Diploma cycle","resume_education_desc":"در حال تحصیل · تمرکز بر برنامه‌نویسی، ساختمان داده و پایگاه داده","resume_education_desc_en":"Currently studying · Focus on programming, data structures and databases","resume_capabilities_fa":"ساخت API با پایتون\nطراحی دیتابیس MySQL\nاعتبارسنجی و امنیت فرم\nساخت پنل مدیریت\nرابط کاربری ریسپانسیو\nنسخه‌گذاری با Git","resume_capabilities_en":"Building APIs with Python\nMySQL database design\nForm validation & security\nAdmin panel development\nResponsive UI\nGit version control","resume_skills_fa":"پایتون (Python)|55\nHTML / CSS|70\nMySQL|50\nGit / GitHub|60\nMySQL|40\nJavaScript|40","resume_skills_en":"Python|55\nHTML / CSS|70\nMySQL|50\nGit / GitHub|60\nMySQL|40\nJavaScript|40","not_found_title_fa":"این صفحه پیدا نشد","not_found_title_en":"This page wasn't found","not_found_message_fa":"آدرسی که باز کردی وجود ندارد یا جابه‌جا شده است.","not_found_message_en":"The page you opened does not exist or has moved."};
+
+  function countCompleteProjects() {
+    return (data && Array.isArray(data.projects) ? data.projects : []).filter(function (p) {
+      var title = String((p && (p.title || p.title_en)) || "").trim();
+      var desc = String((p && (p.description || p.description_en)) || "").trim();
+      return Boolean(title && desc);
+    }).length;
+  }
+
+  function updateComputedProjectCount() {
+    if (!data) return 0;
+    var n = countCompleteProjects();
+    data.settings.stat_projects = faNum(n);
+    var field = $("#computed-project-count");
+    if (field) field.value = faNum(n);
+    return n;
+  }
 
   var data = null;      // {version, updated, settings, skills, projects}
   var msgs = [];        // [{id,name,email,subject,message,date,read}]
@@ -484,42 +520,107 @@
 
   /* ---------------- فرم‌ها ---------------- */
   var GROUPS = [
-    { title: "هویت سایت", items: [
-      { k: "full_name", label: "نام کامل (هدر سایت)", type: "text" },
-      { k: "site_title", label: "عنوان تب مرورگر", type: "text" },
-      { k: "meta_description", label: "توضیح متا برای گوگل", type: "textarea", rows: 2 },
-      { k: "headline", label: "عنوان اصلی — فارسی", type: "text" },
-      { k: "headline_en", label: "عنوان اصلی — انگلیسی", type: "text", ltr: true }
+    { title: "هویت سایت و صفحهٔ اصلی", items: [
+      { k: "full_name", label: "نام کامل — فارسی", type: "text" },
+      { k: "full_name_en", label: "نام کامل — انگلیسی", type: "text", ltr: true },
+      { k: "site_title", label: "عنوان تب مرورگر — فارسی", type: "text" },
+      { k: "site_title_en", label: "عنوان تب مرورگر — انگلیسی", type: "text", ltr: true },
+      { k: "meta_description", label: "توضیح متا برای گوگل — فارسی", type: "textarea", rows: 2 },
+      { k: "meta_description_en", label: "توضیح متا برای گوگل — انگلیسی", type: "textarea", rows: 2, ltr: true },
+      { k: "headline", label: "عنوان شغلی — فارسی", type: "text" },
+      { k: "headline_en", label: "عنوان شغلی — انگلیسی", type: "text", ltr: true },
+      { k: "home_location", label: "موقعیت زیر معرفی — فارسی", type: "text" },
+      { k: "home_location_en", label: "موقعیت زیر معرفی — انگلیسی", type: "text", ltr: true },
+      { k: "about_text", label: "معرفی کوتاه صفحهٔ اصلی — فارسی", type: "textarea", rows: 3 },
+      { k: "about_text_en", label: "معرفی کوتاه صفحهٔ اصلی — انگلیسی", type: "textarea", rows: 3, ltr: true },
+      { k: "typing_texts", label: "جمله‌های چرخشی — فارسی (هر خط یک جمله)", type: "textarea", rows: 4 },
+      { k: "typing_texts_en", label: "جمله‌های چرخشی — انگلیسی (هر خط یک جمله)", type: "textarea", rows: 4, ltr: true },
+      { k: "tech_line", label: "مهارت‌های کوتاه — فارسی/مشترک (هر خط یکی)", type: "textarea", rows: 3, ltr: true },
+      { k: "tech_line_en", label: "مهارت‌های کوتاه — انگلیسی (هر خط یکی)", type: "textarea", rows: 3, ltr: true }
     ]},
-    { title: "درباره من", items: [
-      { k: "about_text", label: "متن درباره من — فارسی", type: "textarea", rows: 4 },
-      { k: "about_text_en", label: "متن درباره من — انگلیسی", type: "textarea", rows: 4, ltr: true }
+    { title: "آمار صفحهٔ اصلی", desc: "تعداد پروژه از پروژه‌های کامل محاسبه می‌شود و در فارسی/انگلیسی خودکار نمایش داده می‌شود. فقط ماه تجربه را وارد کن.", items: [
+      { k: "stat_projects", label: "تعداد پروژهٔ کامل — خودکار", type: "text", small: true, computed: "projects" },
+      { k: "stat_months", label: "ماه تجربه — مشترک برای هر دو زبان", type: "text", small: true }
     ]},
-    { title: "جمله‌های افکت تایپ", items: [
-      { k: "typing_texts", label: "فارسی — هر خط یک جمله", type: "textarea", rows: 4 },
-      { k: "typing_texts_en", label: "انگلیسی — هر خط یک جمله", type: "textarea", rows: 4, ltr: true }
+    { title: "صفحهٔ دربارهٔ من", items: [
+      { k: "about_page_intro", label: "زیرعنوان صفحه — فارسی", type: "text" },
+      { k: "about_page_intro_en", label: "زیرعنوان صفحه — انگلیسی", type: "text", ltr: true },
+      { k: "about_text", label: "متن معرفی اصلی — فارسی", type: "textarea", rows: 4 },
+      { k: "about_text_en", label: "متن معرفی اصلی — انگلیسی", type: "textarea", rows: 4, ltr: true },
+      { k: "about_journey_1", label: "مسیر یادگیری — بند ۱، فارسی", type: "textarea", rows: 2 },
+      { k: "about_journey_1_en", label: "Learning path — item 1, English", type: "textarea", rows: 2, ltr: true },
+      { k: "about_journey_2", label: "مسیر یادگیری — بند ۲، فارسی", type: "textarea", rows: 2 },
+      { k: "about_journey_2_en", label: "Learning path — item 2, English", type: "textarea", rows: 2, ltr: true },
+      { k: "about_journey_3", label: "مسیر یادگیری — بند ۳، فارسی", type: "textarea", rows: 2 },
+      { k: "about_journey_3_en", label: "Learning path — item 3, English", type: "textarea", rows: 2, ltr: true },
+      { k: "about_value_1", label: "ارزش ۱ — فارسی", type: "text" },
+      { k: "about_value_1_en", label: "Value 1 — English", type: "text", ltr: true },
+      { k: "about_value_2", label: "ارزش ۲ — فارسی", type: "text" },
+      { k: "about_value_2_en", label: "Value 2 — English", type: "text", ltr: true },
+      { k: "about_value_3", label: "ارزش ۳ — فارسی", type: "text" },
+      { k: "about_value_3_en", label: "Value 3 — English", type: "text", ltr: true },
+      { k: "about_cta", label: "متن دعوت به اقدام — فارسی", type: "text" },
+      { k: "about_cta_en", label: "Call to action — English", type: "text", ltr: true }
     ]},
-    { title: "نوار تکنولوژی و آمار", items: [
-      { k: "tech_line", label: "تکنولوژی‌ها — هر خط یکی", type: "textarea", rows: 3, ltr: true },
-      { k: "stat_projects", label: "تعداد پروژه", type: "text", small: true },
-      { k: "stat_months", label: "ماه تجربه", type: "text", small: true }
+    { title: "صفحه‌های پروژه و بلاگ", items: [
+      { k: "projects_page_intro", label: "زیرعنوان صفحهٔ پروژه‌ها — فارسی", type: "text" },
+      { k: "projects_page_intro_en", label: "Projects page subtitle — English", type: "text", ltr: true },
+      { k: "blog_page_intro", label: "زیرعنوان صفحهٔ بلاگ — فارسی", type: "text" },
+      { k: "blog_page_intro_en", label: "Blog page subtitle — English", type: "text", ltr: true }
     ]},
-    { title: "راه‌های تماس", items: [
+    { title: "راه‌های تماس و شبکه‌های اجتماعی", items: [
       { k: "email", label: "ایمیل", type: "text", ltr: true },
       { k: "whatsapp", label: "واتساپ (بدون +)", type: "text", ltr: true },
-      { k: "address", label: "آدرس", type: "text" }
-    ]},
-    { title: "شبکه‌های اجتماعی", items: [
+      { k: "address", label: "آدرس — فارسی", type: "text" },
+      { k: "address_en", label: "Address — English", type: "text", ltr: true },
       { k: "github", label: "GitHub", type: "text", ltr: true },
       { k: "linkedin", label: "LinkedIn", type: "text", ltr: true },
       { k: "telegram", label: "Telegram", type: "text", ltr: true },
       { k: "instagram", label: "Instagram", type: "text", ltr: true }
     ]},
-    { title: "💬 پیام‌های فرم تماس", desc: "متنی که بازدیدکننده بعد از فرستادن پیام می‌بیند", items: [
+    { title: "فرم تماس", items: [
+      { k: "contact_form_title", label: "عنوان فرم — فارسی", type: "text" },
+      { k: "contact_form_title_en", label: "Form title — English", type: "text", ltr: true },
+      { k: "contact_form_intro", label: "توضیح فرم — فارسی", type: "textarea", rows: 2 },
+      { k: "contact_form_intro_en", label: "Form introduction — English", type: "textarea", rows: 2, ltr: true },
       { k: "contact_ok_fa", label: "پیام موفق — فارسی", type: "textarea", rows: 2 },
       { k: "contact_ok_en", label: "پیام موفق — انگلیسی", type: "textarea", rows: 2, ltr: true },
       { k: "contact_fallback_fa", label: "وقتی ایمیل باز می‌شود — فارسی", type: "textarea", rows: 2 },
       { k: "contact_fallback_en", label: "وقتی ایمیل باز می‌شود — انگلیسی", type: "textarea", rows: 2, ltr: true }
+    ]},
+    { title: "رزومهٔ قابل‌مشاهده در سایت", desc: "این فیلدها، بخش HTML رزومه را کنترل می‌کنند؛ فایل‌های PDF جدا هستند و از این فرم ویرایش نمی‌شوند.", items: [
+      { k: "resume_role", label: "عنوان شغلی رزومه — فارسی", type: "text" },
+      { k: "resume_role_en", label: "Résumé role — English", type: "text", ltr: true },
+      { k: "resume_sub", label: "زیرعنوان رزومه — فارسی", type: "text" },
+      { k: "resume_sub_en", label: "Résumé subtitle — English", type: "text", ltr: true },
+      { k: "resume_summary", label: "خلاصهٔ رزومه — فارسی", type: "textarea", rows: 4 },
+      { k: "resume_summary_en", label: "Résumé summary — English", type: "textarea", rows: 4, ltr: true },
+      { k: "resume_learning_fa", label: "در حال یادگیری — فارسی (هر خط یک مورد)", type: "textarea", rows: 4 },
+      { k: "resume_learning_en", label: "Currently learning — English (one per line)", type: "textarea", rows: 4, ltr: true },
+      { k: "resume_skills_fa", label: "مهارت‌های رزومه — فارسی (هر خط: نام|درصد)", type: "textarea", rows: 5 },
+      { k: "resume_skills_en", label: "Résumé skills — English (each line: name|percent)", type: "textarea", rows: 5, ltr: true },
+      { k: "resume_languages_fa", label: "زبان‌ها — فارسی (هر خط: نام|سطح)", type: "textarea", rows: 2 },
+      { k: "resume_languages_en", label: "Languages — English (each line: name|level)", type: "textarea", rows: 2, ltr: true },
+      { k: "resume_status_fa", label: "وضعیت — فارسی (هر خط: عنوان|مقدار)", type: "textarea", rows: 2 },
+      { k: "resume_status_en", label: "Status — English (each line: label|value)", type: "textarea", rows: 2, ltr: true },
+      { k: "resume_education_title", label: "عنوان تحصیلات — فارسی", type: "text" },
+      { k: "resume_education_title_en", label: "Education title — English", type: "text", ltr: true },
+      { k: "resume_education_desc", label: "توضیح تحصیلات — فارسی", type: "text" },
+      { k: "resume_education_desc_en", label: "Education description — English", type: "text", ltr: true },
+      { k: "resume_capabilities_fa", label: "توانمندی‌ها — فارسی (هر خط یک مورد)", type: "textarea", rows: 4 },
+      { k: "resume_capabilities_en", label: "What I do — English (one per line)", type: "textarea", rows: 4, ltr: true }
+    ]},
+    { title: "پاورقی", items: [
+      { k: "footer_follow", label: "متن دنبال‌کردن شبکه‌ها — فارسی", type: "text" },
+      { k: "footer_follow_en", label: "Social follow text — English", type: "text", ltr: true },
+      { k: "footer_credit", label: "اعتبار طراحی — فارسی", type: "text" },
+      { k: "footer_credit_en", label: "Design credit — English", type: "text", ltr: true }
+    ]},
+    { title: "صفحهٔ ۴۰۴", items: [
+      { k: "not_found_title_fa", label: "عنوان خطا — فارسی", type: "text" },
+      { k: "not_found_title_en", label: "404 title — English", type: "text", ltr: true },
+      { k: "not_found_message_fa", label: "توضیح خطا — فارسی", type: "textarea", rows: 2 },
+      { k: "not_found_message_en", label: "404 message — English", type: "textarea", rows: 2, ltr: true }
     ]}
   ];
 
@@ -542,6 +643,7 @@
     });
     $("#tab-site").innerHTML = html;
     $("#tab-site").querySelectorAll("[data-k]").forEach(function (el) {
+      if (el.hasAttribute("readonly")) return;
       el.addEventListener("input", function () {
         data.settings[el.getAttribute("data-k")] = el.value;
         setStatus("تغییر ذخیره‌نشده…", "");
@@ -552,11 +654,15 @@
   function fld(f, val) {
     var d = f.ltr ? ' dir="ltr"' : "";
     var out = '<div class="field"><label>' + esc(f.label) + "</label>";
-    if (f.type === "textarea") {
-      out += '<textarea rows="' + (f.rows || 3) + '" data-k="' + f.k + '"' + d + ">" + esc(val) + "</textarea>";
+    if (f.computed === "projects") {
+      out += '<input type="text" id="computed-project-count" value="' + esc(countCompleteProjects()) + '" readonly aria-readonly="true" />';
+      out += '<small class="hint">با ثبت عنوان و توضیح پروژه، عدد خودکار بالا می‌رود؛ این فیلد دستی نیست.</small>';
+    } else if (f.type === "textarea") {
+      out += '<textarea rows="' + (f.rows || 3) + '" data-k="' + f.k + '"' + d + ">" + esc(val == null ? "" : val) + "</textarea>";
     } else {
-      out += '<input type="text" data-k="' + f.k + '" value="' + esc(val) + '"' + d + " />";
+      out += '<input type="text" data-k="' + f.k + '" value="' + esc(val == null ? "" : val) + '"' + d + " />";
     }
+    if (f.note) out += '<small class="hint">' + esc(f.note) + '</small>';
     return out + "</div>";
   }
 
@@ -567,12 +673,16 @@
       var row = document.createElement("div");
       row.className = "skill-row";
       row.innerHTML =
-        '<input type="text" value="' + esc(sk.name) + '" placeholder="نام مهارت" data-f="name" />' +
+        '<input type="text" value="' + esc(sk.name) + '" placeholder="نام مهارت — فارسی" data-f="name" />' +
+        '<input type="text" value="' + esc(sk.name_en || sk.name) + '" placeholder="Skill name — English" data-f="name_en" dir="ltr" />' +
         '<input type="range" min="0" max="100" step="5" value="' + (+sk.level || 0) + '" data-f="level" />' +
         '<input type="text" class="lv" value="' + (+sk.level || 0) + '" data-f="num" dir="ltr" />' +
         '<button class="del" title="حذف">×</button>';
-      row.querySelector('[data-f=name]').addEventListener("input", function (e) {
-        data.skills[i].name = e.target.value; setStatus("تغییر ذخیره‌نشده…", "");
+      row.querySelectorAll('[data-f="name"],[data-f="name_en"]').forEach(function (nameInput) {
+        nameInput.addEventListener("input", function (e) {
+          data.skills[i][e.target.getAttribute("data-f")] = e.target.value;
+          setStatus("تغییر ذخیره‌نشده…", "");
+        });
       });
       var rng = row.querySelector('[data-f=level]');
       var num = row.querySelector('[data-f=num]');
@@ -610,41 +720,46 @@
         '<div class="field"><label>توضیح — فارسی</label><textarea rows="2" data-f="description">' + esc(p.description) + "</textarea></div>" +
         '<div class="field"><label>توضیح — انگلیسی</label><textarea rows="2" dir="ltr" data-f="description_en">' + esc(p.description_en) + "</textarea></div>" +
         '<div class="row2">' +
-          '<div class="field"><label>تگ‌ها (با کاما جدا کن)</label><input type="text" dir="ltr" data-f="tags" value="' + esc((p.tags || []).join(", ")) + '" /></div>' +
-          '<div class="field"><label>لینک پروژه</label><input type="text" dir="ltr" data-f="url" value="' + esc(p.url) + '" /></div>' +
-        "</div>";
+          '<div class="field"><label>تگ‌ها — فارسی (با کاما جدا کن)</label><input type="text" data-f="tags" value="' + esc((p.tags || []).join(", ")) + '" /></div>' +
+          '<div class="field"><label>Tags — English (comma-separated)</label><input type="text" dir="ltr" data-f="tags_en" value="' + esc((p.tags_en || p.tags || []).join(", ")) + '" /></div>' +
+        "</div>" +
+        '<div class="field"><label>خلاصهٔ رزومه برای همین پروژه — فارسی (اختیاری)</label><textarea rows="2" data-f="resume_description">' + esc(p.resume_description || "") + '</textarea></div>' +
+        '<div class="field"><label>Résumé description for this project — English (optional)</label><textarea rows="2" dir="ltr" data-f="resume_description_en">' + esc(p.resume_description_en || "") + '</textarea></div>' +
+        '<div class="field"><label>لینک پروژه</label><input type="text" dir="ltr" data-f="url" value="' + esc(p.url) + '" /></div>';
 
       d.querySelectorAll("[data-f]").forEach(function (el) {
         el.addEventListener("input", function () {
           var f = el.getAttribute("data-f");
-          if (f === "tags") {
-            data.projects[i].tags = el.value.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+          if (f === "tags" || f === "tags_en") {
+            data.projects[i][f] = el.value.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
           } else {
             data.projects[i][f] = el.value;
           }
+          updateComputedProjectCount();
           setStatus("تغییر ذخیره‌نشده…", "");
         });
       });
       d.querySelector("[data-del]").addEventListener("click", function () {
         if (!confirm("این پروژه حذف شود؟")) return;
-        data.projects.splice(i, 1); renderProjects(); setStatus("تغییر ذخیره‌نشده…", "");
+        data.projects.splice(i, 1); renderProjects(); updateComputedProjectCount(); setStatus("تغییر ذخیره‌نشده…", "");
       });
       d.querySelector("[data-up]").addEventListener("click", function () {
         if (i === 0) return;
         var t = data.projects[i - 1]; data.projects[i - 1] = data.projects[i]; data.projects[i] = t;
-        renderProjects(); setStatus("تغییر ذخیره‌نشده…", "");
+        renderProjects(); updateComputedProjectCount(); setStatus("تغییر ذخیره‌نشده…", "");
       });
       d.querySelector("[data-down]").addEventListener("click", function () {
         if (i === data.projects.length - 1) return;
         var t = data.projects[i + 1]; data.projects[i + 1] = data.projects[i]; data.projects[i] = t;
-        renderProjects(); setStatus("تغییر ذخیره‌نشده…", "");
+        renderProjects(); updateComputedProjectCount(); setStatus("تغییر ذخیره‌نشده…", "");
       });
       box.appendChild(d);
     });
+    updateComputedProjectCount();
   }
 
   function renderAll() {
-    renderSite(); renderSkills(); renderProjects(); renderBlog();
+    renderSite(); renderSkills(); renderProjects(); renderBlog(); updateComputedProjectCount();
   }
 
   /* ---------------- پیام‌ها ---------------- */
@@ -809,15 +924,18 @@
   function normalize(o) {
     o = o || {};
     o.version = o.version || 1;
-    o.settings = o.settings || {};
+    o.settings = Object.assign({}, DEFAULT_SETTINGS, o.settings || {});
     o.skills = Array.isArray(o.skills) ? o.skills : [];
     o.projects = Array.isArray(o.projects) ? o.projects : [];
     o.posts = Array.isArray(o.posts) ? o.posts : [];
-    o.skills.forEach(function (s) { s.level = +s.level || 0; });
+    o.skills.forEach(function (s) { s.level = +s.level || 0; s.name_en = s.name_en || s.name || ""; });
     o.projects.forEach(function (p) {
       p.title = p.title || ""; p.title_en = p.title_en || "";
       p.description = p.description || ""; p.description_en = p.description_en || "";
       p.url = p.url || ""; p.tags = Array.isArray(p.tags) ? p.tags : [];
+      p.tags_en = Array.isArray(p.tags_en) ? p.tags_en : p.tags.slice();
+      p.resume_description = p.resume_description || "";
+      p.resume_description_en = p.resume_description_en || "";
     });
     o.posts.forEach(function (po) {
       po.slug = po.slug || ""; po.title = po.title || "";
@@ -837,7 +955,7 @@
     setStatus("در حال ذخیره…", "");
     var payload = JSON.parse(JSON.stringify(data));
     payload.updated = new Date().toISOString().replace(/\.\d+Z$/, "Z");
-    payload.settings.stat_projects = faNum(enNum(payload.settings.stat_projects).trim()) || "۰";
+    payload.settings.stat_projects = faNum(countCompleteProjects());
     payload.settings.stat_months = faNum(enNum(payload.settings.stat_months).trim()) || "۰";
 
     ghPut(payload).then(function () {
@@ -845,8 +963,7 @@
 
       // فایل‌های پست هم ساخته شوند (blog/<slug>.html)
       var posts = payload.posts || [];
-      if (!posts.length) return null;
-      setStatus("داده ذخیره شد — در حال ساخت فایل‌های پست…", "");
+      if (posts.length) setStatus("داده ذخیره شد — در حال ساخت فایل‌های پست…", "");
       var chain = Promise.resolve(), made = 0, bad = [];
       posts.forEach(function (po) {
         chain = chain.then(function () {
@@ -1173,6 +1290,10 @@
     $("#b-tags").value = (po.tags || []).join(", ");
     $("#b-excerpt").value = po.excerpt || "";
     $("#b-content").value = po.content || "";
+    $("#b-title-en").value = po.title_en || "";
+    $("#b-excerpt-en").value = po.excerpt_en || "";
+    $("#b-tags-en").value = (po.tags_en || []).join(", ");
+    $("#b-content-en").value = po.content_en || "";
     $("#b-slug-preview").textContent = po.slug || "...";
     $("#blog-editor").classList.remove("hide");
     updatePreview();
@@ -1277,13 +1398,12 @@
         excerpt: $("#b-excerpt").value.trim(),
         date: $("#b-date").value || todayISO(),
         tags: $("#b-tags").value.split(",").map(function (x) { return x.trim(); }).filter(Boolean),
-        content: $("#b-content").value
+        content: $("#b-content").value,
+        title_en: $("#b-title-en").value.trim(),
+        excerpt_en: $("#b-excerpt-en").value.trim(),
+        content_en: $("#b-content-en").value,
+        tags_en: $("#b-tags-en").value.split(",").map(function (x) { return x.trim(); }).filter(Boolean)
       };
-      /* فیلدهای انگلیسی این پست دست نخورده بمانند (در این فرم ویرایش نمی‌شوند و از data.json می‌آیند) */
-      var prev = (blogEditing >= 0 && data.posts[blogEditing]) ? data.posts[blogEditing] : {};
-      ["title_en", "excerpt_en", "content_en", "tags_en"].forEach(function (k) {
-        if (prev[k] !== undefined) post[k] = prev[k];
-      });
 
       if (blogEditing >= 0) data.posts[blogEditing] = post;
       else data.posts.push(post);
@@ -1400,8 +1520,8 @@
     renderSkills(); setStatus("تغییر ذخیره‌نشده…", "");
   });
   $("#proj-add").addEventListener("click", function () {
-    data.projects.push({ id: Date.now(), title: "", title_en: "", description: "", description_en: "", tags: [], url: "" });
-    renderProjects(); setStatus("تغییر ذخیره‌نشده…", "");
+    data.projects.push({ id: Date.now(), title: "", title_en: "", description: "", description_en: "", tags: [], tags_en: [], resume_description: "", resume_description_en: "", url: "" });
+    renderProjects(); updateComputedProjectCount(); setStatus("تغییر ذخیره‌نشده…", "");
   });
 
   document.querySelectorAll(".tab").forEach(function (t) {
