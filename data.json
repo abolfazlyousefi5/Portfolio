@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-15T16:28:06Z",
+  "updated": "2026-12-05T10:24:25Z",
   "settings": {
     "about_text": "من یک کارآموز بک‌اند با تمرکز روی پایتون هستم. این روزها در حال یادگیری ساخت API، کار با دیتابیس و اصول نوشتن کد تمیزم و سعی می‌کنم با پروژه‌های کوچک مهارت‌هام رو تقویت کنم. هدفم اینه که کم‌کم وارد تیم‌های حرفه‌ای بشم و روی پروژه‌های واقعی کار کنم.",
     "about_text_en": "I am a backend intern focused on Python. I keep sharpening my skills with small projects and my goal is to join a professional team.",
@@ -15,7 +15,7 @@
     "meta_description": "وبسایت شخصی ابوالفضل یوسفی، برنامه‌نویس و کارآموز بک‌اند با پایتون",
     "site_title": "وبسایت شخصی ابوالفضل یوسفی",
     "stat_months": "۶",
-    "stat_projects": "۵",
+    "stat_projects": "۶",
     "tech_line": "HTML5\nCSS\nPython\nMySQL\nGit\nGitHub",
     "telegram": "https://t.me/abolfazl_yousefi02",
     "typing_texts": "من ابوالفضل هستم\nکارآموز بک‌اند با پایتون\nعلاقه‌مند به بک‌اند و دیتابیس\nدر مسیر یادگیری و ساختن پروژه‌های واقعی",
