@@ -48,12 +48,25 @@
   function applySite(s) {
     if (!s) return;
 
+    var isHomePage = !!document.querySelector("#home");
     var title = pick(s, "site_title", "site_title_en");
-    if (title) document.title = title;
+    if (isHomePage && title) {
+      document.title = title;
+      var ogTitle = document.querySelector('meta[property="og:title"]');
+      var twitterTitle = document.querySelector('meta[name="twitter:title"]');
+      if (ogTitle) ogTitle.setAttribute("content", title);
+      if (twitterTitle) twitterTitle.setAttribute("content", title);
+    }
 
-    var md = document.querySelector('meta[name="description"]');
     var description = pick(s, "meta_description", "meta_description_en");
-    if (md && description) md.setAttribute("content", description);
+    var md = document.querySelector('meta[name="description"]');
+    if (isHomePage && md && description) md.setAttribute("content", description);
+    if (isHomePage && description) {
+      var ogDescription = document.querySelector('meta[property="og:description"]');
+      var twitterDescription = document.querySelector('meta[name="twitter:description"]');
+      if (ogDescription) ogDescription.setAttribute("content", description);
+      if (twitterDescription) twitterDescription.setAttribute("content", description);
+    }
 
     var textNodes = document.querySelectorAll("[data-site-text]");
     textNodes.forEach(function (el) {
@@ -84,12 +97,6 @@
       var nameEl = document.querySelector("header .site-name") ||
                    document.querySelector("header > div > div");
       if (nameEl) nameEl.textContent = siteName;
-    }
-
-    if (!IS_EN) {
-      var h1 = document.querySelector("#home h1");
-      var hl = pick(s, "headline", "headline_en");
-      if (h1 && hl) h1.textContent = hl;
     }
 
     var typing = document.querySelector(".typing-effect");
