@@ -325,3 +325,27 @@ document.addEventListener("DOMContentLoaded", function () {
     fixInnerContactLinks();
   }
 })();
+
+/* Fix the desktop language switch on individual bilingual blog posts. */
+(function () {
+  "use strict";
+  function fixBlogLanguageSwitch() {
+    var path = window.location.pathname || "";
+    var isEnglishPost = path.indexOf("/en-blog/") !== -1;
+    var isPersianPost = path.indexOf("/blog/") !== -1 && !isEnglishPost;
+    if (!isEnglishPost && !isPersianPost) return;
+    var file = path.split("/").pop();
+    if (!file || !/\.html$/i.test(file)) return;
+    var link = document.querySelector("a.lang-switch");
+    if (!link) return;
+    link.href = isEnglishPost ? "../blog/" + file : "../en-blog/" + file;
+    link.setAttribute("hreflang", isEnglishPost ? "fa" : "en");
+    link.setAttribute("lang", isEnglishPost ? "fa" : "en");
+    link.title = isEnglishPost ? "View this post in Persian" : "Read this post in English";
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", fixBlogLanguageSwitch, { once: true });
+  } else {
+    fixBlogLanguageSwitch();
+  }
+})();
