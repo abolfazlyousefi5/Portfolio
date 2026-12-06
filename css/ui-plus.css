@@ -364,13 +364,48 @@ html[data-theme="light"] #theme-toggle .ic-sun  { display: block; }
   margin: 0;
 }
 
-/* نوار لینک‌های فوتر */
-.foot-nav {
-  width: 100%;
-  padding-bottom: 6px;
+/* نوار لینک‌های فوتر: در دسکتاپ کنار کپی‌رایت بماند؛ در موبایل مرتب بشکند */
+footer .foot-nav {
+  width: auto !important;
+  max-width: 100%;
+  min-width: 0;
+  flex: 0 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+  padding: 0 !important;
 }
-.foot-nav a {
+footer .foot-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  line-height: 1.4;
+  padding: 7px 11px;
+  border: 1px solid rgba(148, 163, 184, .14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .035);
   text-decoration: none;
+  transition: color .16s ease, background-color .16s ease,
+              border-color .16s ease, transform .16s ease;
+}
+footer .foot-nav a:hover {
+  color: #fff !important;
+  background: rgba(255, 106, 61, .12);
+  border-color: rgba(255, 106, 61, .38);
+  transform: translateY(-1px);
+}
+@media (max-width: 767px) {
+  footer .foot-nav {
+    width: 100% !important;
+    flex: 1 1 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  footer .foot-nav a { transition: none !important; }
+  footer .foot-nav a:hover { transform: none; }
 }
 
 /* ---------- موبایل ---------- */
