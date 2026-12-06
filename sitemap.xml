@@ -91,6 +91,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abolfazl-yousefi.is-a.dev/resume.html"/>
   </url>
   <url>
+    <loc>https://abolfazl-yousefi.is-a.dev/blog/designing-predictable-apis.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://abolfazl-yousefi.is-a.dev/blog/designing-predictable-apis.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abolfazl-yousefi.is-a.dev/en-blog/designing-predictable-apis.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abolfazl-yousefi.is-a.dev/blog/designing-predictable-apis.html"/>
+  </url>
+  <url>
+    <loc>https://abolfazl-yousefi.is-a.dev/en-blog/designing-predictable-apis.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://abolfazl-yousefi.is-a.dev/blog/designing-predictable-apis.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abolfazl-yousefi.is-a.dev/en-blog/designing-predictable-apis.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abolfazl-yousefi.is-a.dev/blog/designing-predictable-apis.html"/>
+  </url>
+  <url>
     <loc>https://abolfazl-yousefi.is-a.dev/blog/first-python-projects.html</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>yearly</changefreq>
