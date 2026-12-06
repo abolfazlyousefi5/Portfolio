@@ -76,15 +76,32 @@ document.addEventListener("DOMContentLoaded", function () {
   const mobileMenu = document.getElementById("mobile-menu");
 
   if (mobileMenuButton && mobileMenu) {
+    function positionMobileMenu() {
+      var header = mobileMenuButton.closest("header");
+      if (!header) return;
+      var headerBottom = header.getBoundingClientRect().bottom;
+      mobileMenu.style.setProperty("--mobile-menu-top", Math.max(0, Math.round(headerBottom)) + "px");
+    }
+
+    mobileMenuButton.setAttribute("aria-controls", "mobile-menu");
+    mobileMenuButton.setAttribute("aria-expanded", "false");
+
     mobileMenuButton.addEventListener("click", function () {
-      mobileMenu.classList.toggle("open");
-      mobileMenuButton.classList.toggle("active");
+      var isOpen = mobileMenu.classList.toggle("open");
+      mobileMenuButton.classList.toggle("active", isOpen);
+      mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) positionMobileMenu();
     });
+
+    window.addEventListener("resize", function () {
+      if (mobileMenu.classList.contains("open")) positionMobileMenu();
+    }, { passive: true });
 
     mobileMenu.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
         mobileMenu.classList.remove("open");
         mobileMenuButton.classList.remove("active");
+        mobileMenuButton.setAttribute("aria-expanded", "false");
       });
     });
   }
