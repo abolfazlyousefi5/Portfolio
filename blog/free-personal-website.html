@@ -409,7 +409,9 @@
       t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
       t = t.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
       t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, txt, url) {
-        var safe = /^https?:|^mailto:|^\//.test(url) ? url : "#";
+        var lower = url.toLowerCase();
+        var isSafe = lower.indexOf("https://") === 0 || lower.indexOf("http://") === 0 || lower.indexOf("mailto:") === 0 || lower.indexOf("tel:") === 0 || url.charAt(0) === "#" || (url.charAt(0) === "/" && url.charAt(1) !== "/") || url.indexOf("./") === 0 || url.indexOf("../") === 0;
+        var safe = isSafe ? url : "#";
         return '<a href="' + safe + '" rel="noopener">' + txt + '</a>';
       });
       return t;
