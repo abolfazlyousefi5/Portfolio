@@ -1113,6 +1113,28 @@ html[lang="en"] #home .hr-typing-line .typing-effect { direction: ltr; text-alig
   .hr-button { padding-inline: 10px; }
 }
 
+  /* The mobile nav is a sibling of the sticky header. Pin it below the
+     header so it remains visible when the hamburger is tapped mid-scroll. */
+  body > #mobile-menu {
+    position: fixed !important;
+    top: var(--mobile-menu-top, 77px) !important;
+    inset-inline: 0 !important;
+    width: 100%;
+    max-height: 0;
+    z-index: 99;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .28);
+  }
+
+  body > #mobile-menu.open {
+    max-height: calc(100vh - var(--mobile-menu-top, 77px)) !important;
+    max-height: calc(100dvh - var(--mobile-menu-top, 77px)) !important;
+  }
+}
+
 /* Respect the document language: mirror the hero on English pages only. */
 html[lang="fa"] #home.home-redesign { direction: rtl; }
 html[lang="en"] #home.home-redesign { direction: ltr; }
