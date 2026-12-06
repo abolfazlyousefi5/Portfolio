@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-06T11:54:40Z",
+  "updated": "2026-12-06T11:58:09Z",
   "settings": {
     "about_text": "من یک کارآموز بک‌اند با تمرکز روی پایتون هستم. این روزها در حال یادگیری ساخت API، کار با دیتابیس و اصول نوشتن کد تمیزم و سعی می‌کنم با پروژه‌های کوچک مهارت‌هام رو تقویت کنم. هدفم اینه که کم‌کم وارد تیم‌های حرفه‌ای بشم و روی پروژه‌های واقعی کار کنم.",
     "about_text_en": "I am a backend intern focused on Python. I keep sharpening my skills with small projects and my goal is to join a professional team.",
@@ -224,6 +224,28 @@
     }
   ],
   "posts": [
+    {
+      "slug": "designing-predictable-apis",
+      "title": "API خوب فقط جواب نمی‌دهد؛ قابل‌پیش‌بینی است",
+      "excerpt": "API خوب فقط وقتی ارزشمند نیست که در حالت عادی جواب بدهد؛ باید خطاهایش هم روشن و پاسخ‌هایش هم قابل‌پیش‌بینی باشند. در این راهنما چند اصل ساده برای ساخت APIهایی می‌خوانیم که استفاده و نگهداری‌شان راحت‌تر است.",
+      "date": "2026-12-06",
+      "tags": [
+        "API",
+        "بک‌اند",
+        "پایتون",
+        "طراحی نرم‌افزار"
+      ],
+      "content": "یک API خوب فقط زمانی ارزشمند نیست که درخواست موفق را پاسخ دهد؛ رفتار آن در شرایط نامعتبر و غیرمنتظره هم باید برای مصرف‌کننده روشن باشد. همین **قابل‌پیش‌بینی‌بودن** است که یک endpoint ساده را به بخشی قابل‌اعتماد از یک محصول تبدیل می‌کند.\n\n## ۱. قبل از کدنویسی، قرارداد را مشخص کن\n\nفرض کنیم endpoint زیر برای ساخت یک کار جدید است:\n\n```text\nPOST /tasks\n```\n\nپیش از نوشتن منطق، پاسخ این پرسش‌ها را روشن کن: چه فیلدهایی لازم‌اند؟ نوع و محدودیت هر فیلد چیست؟ اگر ورودی ناقص یا نامعتبر بود چه پاسخی می‌دهیم؟ پاسخ موفق چه ساختاری دارد؟\n\nبرای نمونه، اگر ساخت کار موفق باشد، API می‌تواند کد `201 Created` و یک پاسخ روشن برگرداند:\n\n```json\n{\n  \"id\": 42,\n  \"title\": \"مستندات API\",\n  \"completed\": false\n}\n```\n\nاسم فیلدها و شکل پاسخ را بی‌دلیل بین endpointها عوض نکن. کلاینت‌ها به همین قرارداد تکیه می‌کنند.\n\n## ۲. خطا را به‌اندازهٔ موفقیت جدی بگیر\n\nپاسخ خطا باید بگوید چه چیزی اشتباه است و در صورت امکان کدام فیلد را باید اصلاح کرد؛ اما نباید جزئیات داخلی سرور، مسیر فایل‌ها یا stack trace را به کاربر نشان دهد.\n\n```json\n{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"عنوان الزامی است.\",\n    \"field\": \"title\"\n  }\n}\n```\n\nاز کدهای HTTP متناسب استفاده کن: `201` برای ساخت موفق، `200` برای پاسخ موفق دارای محتوا، `204` برای موفقیت بدون بدنه، `400` یا `422` برای ورودی نامعتبر، `404` برای منبع پیدا‌نشده و `500` برای خطای پیش‌بینی‌نشدهٔ سرور. مهم‌تر از انتخاب یک سبک خاص، **یکدست‌ماندن** آن در کل API است.\n\n## ۳. اعتبارسنجی را به مرورگر واگذار نکن\n\nاعتبارسنجی سمت کاربر تجربهٔ بهتری می‌سازد، اما جای اعتبارسنجی سمت سرور را نمی‌گیرد. سرور باید نوع داده، خالی‌نبودن، طول مجاز و قواعدی را که واقعاً برای محصول مهم‌اند بررسی کند. ورودی را هم تا حد لازم نرمال‌سازی کن؛ مثلاً فاصلهٔ اضافی ابتدا و انتهای عنوان را حذف کن.\n\n## ۴. پاسخ‌ها را قابل‌آزمایش کن\n\nبرای هر endpoint فقط مسیر موفق را آزمایش نکن. این حالت‌ها را هم در نظر بگیر:\n\n- فیلد اجباری ارسال نشده است.\n- نوع داده اشتباه یا مقدار خارج از محدوده است.\n- شناسه‌ای درخواست شده که وجود ندارد.\n- کاربر اجازهٔ انجام عملیات را ندارد.\n- وابستگی مثل پایگاه داده در دسترس نیست.\n\nاین فهرست کمک می‌کند خطاهای واقعی زودتر دیده شوند و رفتار API با تغییرات بعدی ناخواسته عوض نشود.\n\n## جمع‌بندی\n\nبرای شروع لازم نیست معماری پیچیده‌ای بسازی. یک قرارداد ساده و ثابت، اعتبارسنجی سمت سرور، کدهای HTTP مناسب و پیام‌های خطای امن، پایهٔ خوبی هستند. APIای که مصرف‌کننده بتواند رفتارش را حدس بزند، هم راحت‌تر استفاده می‌شود و هم ساده‌تر نگهداری.",
+      "title_en": "A Good API Does More Than Work—it Behaves Predictably",
+      "excerpt_en": "An API is not truly useful just because it works on the happy path. Its errors should be clear and its responses predictable. Here are practical principles for building APIs that are easier to use, test, and maintain.",
+      "content_en": "A good API is not valuable only when it handles a successful request. Its behavior with invalid or unexpected input should be clear to the client, too. That **predictability** is what turns a simple endpoint into a dependable part of a product.\n\n## 1. Define the contract before writing the code\n\nImagine an endpoint that creates a task:\n\n```text\nPOST /tasks\n```\n\nBefore implementing it, answer a few questions: Which fields are required? What are their types and limits? What happens when input is missing or invalid? What does a successful response look like?\n\nFor example, a successful creation can return `201 Created` and a clear response body:\n\n```json\n{\n  \"id\": 42,\n  \"title\": \"API documentation\",\n  \"completed\": false\n}\n```\n\nAvoid changing field names or response shapes between endpoints without a reason. Clients rely on that contract.\n\n## 2. Treat errors as carefully as success\n\nAn error response should explain what went wrong and, when possible, which field needs attention. It should not expose internal server details, file paths, or stack traces.\n\n```json\n{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"The title is required.\",\n    \"field\": \"title\"\n  }\n}\n```\n\nUse suitable HTTP status codes: `201` for a successful creation, `200` for a successful response with content, `204` for success with no response body, `400` or `422` for invalid input, `404` when a resource is missing, and `500` for an unexpected server failure. More important than choosing one particular style is **using it consistently** across the API.\n\n## 3. Do not delegate validation to the browser\n\nClient-side validation improves the user experience, but it cannot replace server-side validation. The server should check data types, required values, allowed lengths, and the rules that matter to the product. Normalize input where appropriate, too—for example, trim extra spaces around a title.\n\n## 4. Make responses easy to test\n\nDo not test only the happy path. Also consider what happens when:\n\n- A required field is missing.\n- A value has the wrong type or is outside the allowed range.\n- The requested ID does not exist.\n- The user is not allowed to perform the action.\n- A dependency, such as the database, is unavailable.\n\nThis checklist helps reveal real failure cases early and makes it less likely that future changes will silently alter the API's behavior.\n\n## In short\n\nYou do not need a complicated architecture to get started. A small, stable contract, server-side validation, appropriate status codes, and safe error messages are a strong foundation. An API whose behavior clients can anticipate is easier to use—and easier to maintain.",
+      "tags_en": [
+        "API",
+        "Backend",
+        "Python",
+        "Software Design"
+      ]
+    },
     {
       "slug": "first-python-projects",
       "title": "پنج پروژه‌ی پایتون که باید بسازی",
