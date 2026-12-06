@@ -299,11 +299,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
     button.setAttribute("aria-controls", "mobile-menu");
     button.setAttribute("aria-expanded", "false");
+
+    function positionGeneratedMenu() {
+      if (!header) return;
+      var headerBottom = header.getBoundingClientRect().bottom;
+      menu.style.setProperty("--mobile-menu-top", Math.max(0, Math.round(headerBottom)) + "px");
+    }
+
     button.addEventListener("click", function () {
       var isOpen = menu.classList.toggle("open");
       button.classList.toggle("active", isOpen);
       button.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) positionGeneratedMenu();
     });
+
+    window.addEventListener("resize", function () {
+      if (menu.classList.contains("open")) positionGeneratedMenu();
+    }, { passive: true });
 
     menu.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
