@@ -1653,12 +1653,22 @@ function loadFromGitHub() {
   }
 
 
-  function begin() {
-    token = readSessionToken();
-    if (!token) { showSetup(); return; }
-    showPanel();
-    loadFromGitHub();
+function begin() {
+  token = readSessionToken();
+
+  if (!token) {
+    showSetup();
+    return;
   }
+
+  // تا دریافت موفق اطلاعات، پنل اصلی نمایش داده نشود
+  showSetup();
+
+  $("#setup-msg").textContent = "در حال بررسی اتصال به GitHub…";
+  $("#setup-msg").className = "status";
+
+  loadFromGitHub();
+}
 
   $("#pat-save").addEventListener("click", function () {
     var v = $("#pat-input").value.trim();
