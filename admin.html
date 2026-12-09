@@ -468,15 +468,34 @@
     };
   }
 
-  function ghFetchJSON(url) {
-    return fetch(url + "?ref=" + BRANCH + "&t=" + Date.now(), { headers: ghHeaders(), cache: "no-store" })
-      .then(function (r) {
-        if (r.status === 401) throw new Error("کلید معتبر نیست (401)");
-        if (r.status === 404) return null;          // فایل هنوز ساخته نشده
-        if (!r.ok) throw new Error("خطای گیت‌هاب: " + r.status);
-        return r.json();
-      });
-  }
+
+function ghFetchJSON(url) {
+  return fetch(
+    url + "?ref=" + BRANCH + "&t=" + Date.now(),
+    {
+      headers: ghHeaders(),
+      cache: "no-store"
+    }
+  ).then(function (r) {
+
+    if (r.status === 401) {
+      throw new Error("توکن GitHub معتبر نیست (401).");
+    }
+
+    if (r.status === 404) {
+      throw new Error(
+        "GitHub فایل را پیدا نکرد (404). مسیر data.json، شاخه main و دسترسی توکن را بررسی کن."
+      );
+    }
+
+    if (!r.ok) {
+      throw new Error("خطای GitHub API: " + r.status);
+    }
+
+    return r.json();
+  });
+}
+
 
   function ghGet() { return ghFetchJSON(API); }
 
@@ -920,14 +939,14 @@
 
   /* ---------------- بارگذاری / ذخیره ---------------- */  /* ---------------- بارگذاری / ذخیره ---------------- */
 
+
 function loadFromGitHub() {
   setStatus("در حال خواندن از گیت‌هاب…", "");
 
   return ghGet().then(function (meta) {
 
-    // بررسی اینکه فایل واقعاً از GitHub دریافت شده باشد
     if (!meta || !meta.content) {
-      throw new Error("فایل data.json از GitHub دریافت نشد. وضعیت فایل و دسترسی توکن را بررسی کن.");
+      throw new Error("محتوای data.json از GitHub دریافت نشد.");
     }
 
     var txt = b64decode(meta.content);
@@ -939,33 +958,12 @@ function loadFromGitHub() {
 
     data = normalize(obj);
 
-    // فقط پس از بارگذاری موفق، پنل نمایش داده شود
     renderAll();
-    showPanel();
 
     $("#conn-pill").textContent = "متصل ✓";
     $("#conn-pill").className = "pill on";
 
-    ghGetMsgs().then(function (meta) {
-      if (!meta) return;
-
-      try {
-        var arr = JSON.parse(b64decode(meta.content));
-        msgs = Array.isArray(arr) ? arr : [];
-        msgSha = meta.sha;
-
-        var unread = msgs.filter(function (m) {
-          return !m.read;
-        }).length;
-
-        var b = $("#msg-badge");
-
-        if (b) {
-          b.textContent = faNum(unread);
-          b.classList.toggle("hide", unread === 0);
-        }
-      } catch (e) {}
-    }).catch(function () {});
+    showPanel();
 
     setStatus(
       'بارگذاری شد — آخرین به‌روزرسانی: <bdi dir="ltr">' +
@@ -974,9 +972,10 @@ function loadFromGitHub() {
       true
     );
 
+    loadMessages();
+
   }).catch(function (e) {
 
-    // اطلاعات ناموفق نباید اجازه نمایش پنل را بدهند
     data = null;
 
     $("#conn-pill").textContent = "اتصال برقرار نیست";
@@ -984,13 +983,14 @@ function loadFromGitHub() {
 
     showSetup();
 
-    $("#setup-msg").textContent = "خطا در دریافت اطلاعات: " + e.message;
+    $("#setup-msg").textContent = e.message;
     $("#setup-msg").className = "status err";
 
     setStatus(e.message, "err");
 
   });
 }
+
 
 
   function normalize(o) {
@@ -1661,6 +1661,10 @@ function begin() {
     return;
   }
 
+  showSetup();
+  loadFromGitHub();
+}
+
   // تا دریافت موفق اطلاعات، پنل اصلی نمایش داده نشود
   showSetup();
 
@@ -1677,10 +1681,7 @@ function begin() {
     writeSessionToken(v);
     $("#setup-msg").textContent = "در حال تست اتصال…";
     $("#setup-msg").className = "status";
-    ghGet().then(function () {
-      $("#setup-msg").textContent = "اتصال برقرار شد ✓";
-      $("#setup-msg").className = "status ok";
-      showPanel();
+      ghGet().then(function () {
       loadFromGitHub();
     }).catch(function (e) {
       clearSessionToken();
