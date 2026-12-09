@@ -736,6 +736,7 @@
           '<div class="field"><label>تگ‌ها — فارسی (با کاما جدا کن)</label><input type="text" data-f="tags" value="' + esc((p.tags || []).join(", ")) + '" /></div>' +
           '<div class="field"><label>Tags — English (comma-separated)</label><input type="text" dir="ltr" data-f="tags_en" value="' + esc((p.tags_en || p.tags || []).join(", ")) + '" /></div>' +
         "</div>" +
+        '<div class="field"><label>آیکون پروژه — ایموجی یا نماد (اختیاری)</label><div style="display:flex;align-items:center;gap:10px"><input type="text" maxlength="16" data-f="icon" value="' + esc(p.icon || "") + '" placeholder="مثلاً: 🛡️" style="flex:1" /><span data-icon-preview aria-label="پیش‌نمایش آیکون" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#FF6A3D;font-size:24px">' + (p.icon ? esc(p.icon) : "&lt;/&gt;") + '</span></div><small class="hint">فقط ایموجی/نماد وارد کن؛ مثل 🛡️ یا 🔐. اگر خالی بماند، آیکون کد پیش‌فرض نمایش داده می‌شود. کد HTML یا SVG وارد نکن.</small></div>' +
         '<div class="field"><label>خلاصهٔ رزومه برای همین پروژه — فارسی (اختیاری)</label><textarea rows="2" data-f="resume_description">' + esc(p.resume_description || "") + '</textarea></div>' +
         '<div class="field"><label>Résumé description for this project — English (optional)</label><textarea rows="2" dir="ltr" data-f="resume_description_en">' + esc(p.resume_description_en || "") + '</textarea></div>' +
         '<div class="field"><label>لینک پروژه</label><input type="text" dir="ltr" data-f="url" value="' + esc(p.url) + '" /></div>';
@@ -747,6 +748,10 @@
             data.projects[i][f] = el.value.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
           } else {
             data.projects[i][f] = el.value;
+          }
+          if (f === "icon") {
+            var iconPreview = d.querySelector("[data-icon-preview]");
+            if (iconPreview) iconPreview.textContent = el.value.trim() || "</>";
           }
           updateComputedProjectCount();
           setStatus("تغییر ذخیره‌نشده…", "");
@@ -949,6 +954,7 @@
       p.tags_en = Array.isArray(p.tags_en) ? p.tags_en : p.tags.slice();
       p.resume_description = p.resume_description || "";
       p.resume_description_en = p.resume_description_en || "";
+      p.icon = p.icon || "";
     });
     o.posts.forEach(function (po) {
       po.slug = po.slug || ""; po.title = po.title || "";
@@ -1660,7 +1666,7 @@
     renderSkills(); setStatus("تغییر ذخیره‌نشده…", "");
   });
   $("#proj-add").addEventListener("click", function () {
-    data.projects.push({ id: Date.now(), title: "", title_en: "", description: "", description_en: "", tags: [], tags_en: [], resume_description: "", resume_description_en: "", url: "" });
+    data.projects.push({ id: Date.now(), title: "", title_en: "", description: "", description_en: "", tags: [], tags_en: [], icon: "", resume_description: "", resume_description_en: "", url: "" });
     renderProjects(); updateComputedProjectCount(); setStatus("تغییر ذخیره‌نشده…", "");
   });
 
