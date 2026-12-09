@@ -149,9 +149,6 @@
     document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
       if (s.email) { a.setAttribute("href", "mailto:" + s.email); a.textContent = s.email; }
     });
-    document.querySelectorAll('a[href*="wa.me"]').forEach(function (a) {
-      if (s.whatsapp) a.setAttribute("href", "https://wa.me/" + s.whatsapp);
-    });
 
     var map = { instagram: "instagram.com", telegram: "t.me", linkedin: "linkedin.com", github: "github.com" };
     Object.keys(map).forEach(function (k) {
@@ -191,13 +188,54 @@
   function cardTitle(p) { return pick(p, "title", "title_en") || ""; }
   function cardDesc(p)  { return pick(p, "description", "description_en") || ""; }
 
+  function cleanProjectSvg(source) {
+    if (!source || String(source).length > 12000 || !window.DOMParser || !window.XMLSerializer) return "";
+    var doc = new DOMParser().parseFromString(String(source), "image/svg+xml");
+    if (doc.querySelector("parsererror")) return "";
+    var root = doc.documentElement;
+    if (!root || root.localName !== "svg" || root.namespaceURI !== "http://www.w3.org/2000/svg") return "";
+    var allowedTags = { svg:1, g:1, path:1, circle:1, rect:1, line:1, polyline:1, polygon:1, ellipse:1 };
+    var allowedAttrs = { viewBox:1, width:1, height:1, class:1, fill:1, stroke:1, "stroke-width":1, "stroke-linecap":1, "stroke-linejoin":1, d:1, x:1, y:1, x1:1, y1:1, x2:1, y2:1, cx:1, cy:1, r:1, rx:1, ry:1, points:1 };
+    function safeValue(name, value) {
+      if (name === "class") return /^[A-Za-z0-9_:#.\-\s]+$/.test(value) && value.length < 180;
+      if (name === "fill" || name === "stroke") return /^(none|currentColor|#[0-9a-fA-F]{3,8}|white|black)$/.test(value);
+      if (name === "stroke-linecap") return /^(butt|round|square)$/.test(value);
+      if (name === "stroke-linejoin") return /^(miter|round|bevel)$/.test(value);
+      if (name === "d" || name === "points") return /^[MmLlHhVvCcSsQqTtAaZz0-9eE+.,\-\s]*$/.test(value) && value.length < 5000;
+      if (name === "viewBox") return /^\s*[0-9.]+[ ,]+[0-9.]+[ ,]+[0-9.]+[ ,]+[0-9.]+\s*$/.test(value);
+      if (name === "stroke-width") return /^(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/.test(value);
+      return /^(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:px)?$/.test(value);
+    }
+    function copy(node) {
+      if (!allowedTags[node.localName] || node.namespaceURI !== "http://www.w3.org/2000/svg") return null;
+      var out = document.createElementNS("http://www.w3.org/2000/svg", node.localName);
+      Array.prototype.forEach.call(node.attributes, function (attr) {
+        var name = attr.name, value = attr.value;
+        if (allowedAttrs[name] && safeValue(name, value)) out.setAttribute(name, value);
+      });
+      Array.prototype.forEach.call(node.children, function (child) { var safe = copy(child); if (safe) out.appendChild(safe); });
+      return out;
+    }
+    var clean = copy(root);
+    if (!clean || !clean.getAttribute("viewBox")) return "";
+    clean.setAttribute("aria-hidden", "true");
+    return new XMLSerializer().serializeToString(clean);
+  }
+
   function applyProjectIcon(card, p) {
     var box = card.querySelector("[data-project-icon]") || card.querySelector(".w-12.h-12");
     if (!box) return;
     if (!box.hasAttribute("data-default-icon")) box.setAttribute("data-default-icon", box.innerHTML);
     box.setAttribute("data-project-icon", "");
     var icon = String((p && p.icon) || "").trim();
-    if (icon && PROJECT_ICON_SVGS[icon]) {
+    var customSvg = cleanProjectSvg(p && p.icon_svg);
+    if (customSvg) {
+      var parsed = new DOMParser().parseFromString(customSvg, "image/svg+xml").documentElement;
+      parsed.style.color = "#fff";
+      box.replaceChildren(document.importNode(parsed, true));
+      box.style.fontSize = "";
+      box.style.lineHeight = "";
+    } else if (icon && PROJECT_ICON_SVGS[icon]) {
       box.innerHTML = PROJECT_ICON_SVGS[icon];
       box.style.fontSize = "";
       box.style.lineHeight = "";
@@ -268,6 +306,9 @@
         card.appendChild(a);
       }
       if (a.getAttribute("href") !== p.url) a.setAttribute("href", p.url);
+      a.className = "text-sm text-[#FF6A3D] hover:opacity-80";
+      a.style.color = "#FF6A3D";
+      a.style.textDecoration = "none";
     } else if (a) {
       a.remove();
     }
@@ -280,7 +321,7 @@
     if (!grid) return;
 
     var sig = JSON.stringify(list.map(function (p) {
-      return [cardTitle(p), cardDesc(p), p.url, p.icon || "", (p.tags || []).join("|")];
+      return [cardTitle(p), cardDesc(p), p.url, p.icon || "", p.icon_svg || "", (p.tags || []).join("|")];
     }));
     if (sig === lastSig) return;
     lastSig = sig;
