@@ -181,6 +181,12 @@
 
   /* ---------- پروژه‌ها ---------- */
   var ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>';
+  var PROJECT_ICON_SVGS = {
+    captcha: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h.01M12 9h.01M17 9h.01M9 13h.01M14 13h.01M7 17h.01M12 17h.01M17 17h.01"/></svg>',
+    image: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>',
+    audio: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M7 7v10M12 4v16M17 7v10M21 10v4"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>'
+  };
 
   function cardTitle(p) { return pick(p, "title", "title_en") || ""; }
   function cardDesc(p)  { return pick(p, "description", "description_en") || ""; }
@@ -191,16 +197,14 @@
     if (!box.hasAttribute("data-default-icon")) box.setAttribute("data-default-icon", box.innerHTML);
     box.setAttribute("data-project-icon", "");
     var icon = String((p && p.icon) || "").trim();
-    if (icon) {
-      box.textContent = icon;
-      box.style.fontSize = "24px";
-      box.style.lineHeight = "1.1";
-      box.setAttribute("aria-label", "Project icon");
+    if (icon && PROJECT_ICON_SVGS[icon]) {
+      box.innerHTML = PROJECT_ICON_SVGS[icon];
+      box.style.fontSize = "";
+      box.style.lineHeight = "";
     } else {
       box.innerHTML = box.getAttribute("data-default-icon") || ICON_SVG;
       box.style.fontSize = "";
       box.style.lineHeight = "";
-      box.removeAttribute("aria-label");
     }
   }
 
