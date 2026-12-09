@@ -185,21 +185,42 @@
   function cardTitle(p) { return pick(p, "title", "title_en") || ""; }
   function cardDesc(p)  { return pick(p, "description", "description_en") || ""; }
 
+  function applyProjectIcon(card, p) {
+    var box = card.querySelector("[data-project-icon]") || card.querySelector(".w-12.h-12");
+    if (!box) return;
+    if (!box.hasAttribute("data-default-icon")) box.setAttribute("data-default-icon", box.innerHTML);
+    box.setAttribute("data-project-icon", "");
+    var icon = String((p && p.icon) || "").trim();
+    if (icon) {
+      box.textContent = icon;
+      box.style.fontSize = "24px";
+      box.style.lineHeight = "1.1";
+      box.setAttribute("aria-label", "Project icon");
+    } else {
+      box.innerHTML = box.getAttribute("data-default-icon") || ICON_SVG;
+      box.style.fontSize = "";
+      box.style.lineHeight = "";
+      box.removeAttribute("aria-label");
+    }
+  }
+
   function buildCard(p) {
     var d = document.createElement("div");
     d.className = "bg-[#23262F] rounded-lg p-6 text-right flex flex-col";
     d.innerHTML =
-      '<div class="w-12 h-12 rounded-xl bg-[#FF6A3D] flex items-center justify-center mb-4">' + ICON_SVG + "</div>" +
+      '<div data-project-icon class="w-12 h-12 rounded-xl bg-[#FF6A3D] flex items-center justify-center mb-4">' + ICON_SVG + "</div>" +
       '<h3 class="text-lg font-bold mb-2"></h3>' +
       '<p class="text-[#7B7F86] text-sm leading-relaxed flex-1 mb-4"></p>' +
       '<div class="flex flex-wrap" style="gap:8px"></div>' +
       '<div class="card-link"></div>';
     d.querySelector("h3").textContent = cardTitle(p);
     d.querySelector("p").textContent = cardDesc(p);
+    applyProjectIcon(d, p);
     return d;
   }
 
   function fillCard(card, p) {
+    applyProjectIcon(card, p);
     var h3 = card.querySelector("h3");
     if (h3) h3.textContent = cardTitle(p);
     var par = card.querySelector("p");
@@ -209,6 +230,7 @@
     for (var k = 0; k < kids.length; k++) {
       var el = kids[k];
       if (el.tagName !== "DIV") continue;
+      if (el.hasAttribute("data-project-icon")) continue;
       if (!el.querySelector("span")) continue;
       if (el.querySelector("h3, p, a, svg")) continue;
       if (el.children.length && el.children[0].tagName !== "SPAN") continue;
@@ -254,7 +276,7 @@
     if (!grid) return;
 
     var sig = JSON.stringify(list.map(function (p) {
-      return [cardTitle(p), cardDesc(p), p.url, (p.tags || []).join("|")];
+      return [cardTitle(p), cardDesc(p), p.url, p.icon || "", (p.tags || []).join("|")];
     }));
     if (sig === lastSig) return;
     lastSig = sig;
