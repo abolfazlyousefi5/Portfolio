@@ -919,34 +919,79 @@
   }
 
   /* ---------------- بارگذاری / ذخیره ---------------- */  /* ---------------- بارگذاری / ذخیره ---------------- */
-  function loadFromGitHub() {
-    setStatus("در حال خواندن از گیت‌هاب…", "");
-    return ghGet().then(function (meta) {
-      var txt = b64decode(meta.content);
-      var obj = JSON.parse(txt);
-      data = normalize(obj);
-      renderAll();
-      $("#conn-pill").textContent = "متصل ✓";
-      $("#conn-pill").className = "pill on";
-      ghGetMsgs().then(function (meta) {
-        if (!meta) return;
-        try {
-          var arr = JSON.parse(b64decode(meta.content));
-          msgs = Array.isArray(arr) ? arr : [];
-          msgSha = meta.sha;
-          var unread = msgs.filter(function (m) { return !m.read; }).length;
-          var b = $("#msg-badge");
-          if (b) { b.textContent = faNum(unread); b.classList.toggle("hide", unread === 0); }
-        } catch (e) {}
-      }).catch(function () {});
-      setStatus('بارگذاری شد — آخرین به‌روزرسانی: <bdi dir="ltr">' +
-                esc(data.updated || "—") + "</bdi>", "ok", true);
-    }).catch(function (e) {
-      setStatus(e.message, "err");
-      $("#conn-pill").textContent = "خطا در اتصال";
-      $("#conn-pill").className = "pill";
-    });
-  }
+
+function loadFromGitHub() {
+  setStatus("در حال خواندن از گیت‌هاب…", "");
+
+  return ghGet().then(function (meta) {
+
+    // بررسی اینکه فایل واقعاً از GitHub دریافت شده باشد
+    if (!meta || !meta.content) {
+      throw new Error("فایل data.json از GitHub دریافت نشد. وضعیت فایل و دسترسی توکن را بررسی کن.");
+    }
+
+    var txt = b64decode(meta.content);
+    var obj = JSON.parse(txt);
+
+    if (!obj || typeof obj !== "object") {
+      throw new Error("ساختار data.json معتبر نیست.");
+    }
+
+    data = normalize(obj);
+
+    // فقط پس از بارگذاری موفق، پنل نمایش داده شود
+    renderAll();
+    showPanel();
+
+    $("#conn-pill").textContent = "متصل ✓";
+    $("#conn-pill").className = "pill on";
+
+    ghGetMsgs().then(function (meta) {
+      if (!meta) return;
+
+      try {
+        var arr = JSON.parse(b64decode(meta.content));
+        msgs = Array.isArray(arr) ? arr : [];
+        msgSha = meta.sha;
+
+        var unread = msgs.filter(function (m) {
+          return !m.read;
+        }).length;
+
+        var b = $("#msg-badge");
+
+        if (b) {
+          b.textContent = faNum(unread);
+          b.classList.toggle("hide", unread === 0);
+        }
+      } catch (e) {}
+    }).catch(function () {});
+
+    setStatus(
+      'بارگذاری شد — آخرین به‌روزرسانی: <bdi dir="ltr">' +
+      esc(data.updated || "—") + "</bdi>",
+      "ok",
+      true
+    );
+
+  }).catch(function (e) {
+
+    // اطلاعات ناموفق نباید اجازه نمایش پنل را بدهند
+    data = null;
+
+    $("#conn-pill").textContent = "اتصال برقرار نیست";
+    $("#conn-pill").className = "pill";
+
+    showSetup();
+
+    $("#setup-msg").textContent = "خطا در دریافت اطلاعات: " + e.message;
+    $("#setup-msg").className = "status err";
+
+    setStatus(e.message, "err");
+
+  });
+}
+
 
   function normalize(o) {
     o = o || {};
