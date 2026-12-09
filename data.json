@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T14:27:54Z",
+  "updated": "2026-12-09T14:42:01Z",
   "settings": {
     "about_text": "من یک کارآموز بک‌اند با تمرکز روی پایتون هستم. این روزها در حال یادگیری ساخت API، کار با دیتابیس و اصول نوشتن کد تمیزم و سعی می‌کنم با پروژه‌های کوچک مهارت‌هام رو تقویت کنم. هدفم اینه که کم‌کم وارد تیم‌های حرفه‌ای بشم و روی پروژه‌های واقعی کار کنم.",
     "about_text_en": "I am a backend intern focused on Python. I keep sharpening my skills with small projects and my goal is to join a professional team.",
@@ -20,7 +20,6 @@
     "telegram": "https://t.me/abolfazl_yousefi_dev",
     "typing_texts": "من ابوالفضل هستم\nکارآموز بک‌اند با پایتون\nعلاقه‌مند به بک‌اند و دیتابیس\nدر مسیر یادگیری و ساختن پروژه‌های واقعی",
     "typing_texts_en": "I am Abolfazl\nPython backend developer\nBackend & database enthusiast\nLearning by building real projects",
-    "whatsapp": "989917672214",
     "contact_ok_fa": "پیامت رسید ✓ — جوابت رو تا چند روز آینده با ایمیل می‌دم.",
     "contact_ok_en": "Message sent ✓ — I'll reply to you by email soon.",
     "contact_fallback_fa": "ایمیلت باز شد — فقط دکمه‌ی «ارسال» رو بزن تا پیام برسه.",
@@ -83,7 +82,8 @@
     "not_found_title_fa": "این صفحه پیدا نشد",
     "not_found_title_en": "This page wasn't found",
     "not_found_message_fa": "آدرسی که باز کردی وجود ندارد یا جابه‌جا شده است.",
-    "not_found_message_en": "The page you opened does not exist or has moved."
+    "not_found_message_en": "The page you opened does not exist or has moved.",
+    "whatsapp": "989917672214"
   },
   "skills": [
     {
@@ -139,7 +139,8 @@
       ],
       "resume_description": "طراحی و پیاده‌سازی صفحه‌ی رزومه‌ی شخصی ریسپانسیو با HTML، CSS و JavaScript — همراه با پنل مدیریت و فرم تماس واقعی متصل به Google Apps Script.",
       "resume_description_en": "Responsive personal resume site built with HTML, CSS and JavaScript — plus a working contact form connected to Google Apps Script.",
-      "icon": ""
+      "icon": "",
+      "icon_svg": ""
     },
     {
       "id": 2,
@@ -158,7 +159,8 @@
       ],
       "resume_description": "پیاده‌سازی بک‌اند شبیه‌ساز سیستم مدیریت بانک با پایتون و MySQL (شامل مدیریت مشتری، حساب و تراکنش).",
       "resume_description_en": "Backend for a bank management simulator in Python and MySQL — customers, accounts and transactions.",
-      "icon": ""
+      "icon": "",
+      "icon_svg": ""
     },
     {
       "id": 3,
@@ -175,7 +177,8 @@
       ],
       "resume_description": "ابزار تولید پسوردهای تصادفی و امن با تنظیم طول، حروف، اعداد و کاراکترهای ویژه.",
       "resume_description_en": "Generates secure random passwords with configurable length, letters, digits and special characters.",
-      "icon": ""
+      "icon": "",
+      "icon_svg": ""
     },
     {
       "id": 4,
@@ -192,7 +195,8 @@
       ],
       "resume_description": "ابزار تایمر ساده با پایتون برای شمارش معکوس.",
       "resume_description_en": "A simple Python countdown timer.",
-      "icon": ""
+      "icon": "",
+      "icon_svg": ""
     },
     {
       "id": 5,
@@ -209,7 +213,8 @@
       ],
       "resume_description": "ابزار خط فرمان برای رمزنگاری و رمزگشایی متن‌ها و فایل‌ها با استفاده از الگوریتم‌های ساده.",
       "resume_description_en": "Command-line tool to encrypt and decrypt text and files using simple algorithms.",
-      "icon": ""
+      "icon": "",
+      "icon_svg": ""
     },
     {
       "id": 6,
@@ -226,7 +231,8 @@
       ],
       "resume_description": "بازی کلاسیک با انتخاب تصادفی کامپیوتر، اعتبارسنجی ورودی کاربر، تعیین برنده و امکان خروج با دستور exit.",
       "resume_description_en": "Classic game with random computer choice, input validation, winner detection and an exit command.",
-      "icon": ""
+      "icon": "",
+      "icon_svg": ""
     },
     {
       "id": 1796826364828,
@@ -251,7 +257,8 @@
       "icon": "shield",
       "resume_description": "",
       "resume_description_en": "",
-      "url": "https://github.com/abolfazlyousefi5/CAPTCHA-Generation"
+      "url": "https://github.com/abolfazlyousefi5/CAPTCHA-Generation",
+      "icon_svg": ""
     }
   ],
   "posts": [
