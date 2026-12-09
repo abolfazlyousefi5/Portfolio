@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-06T11:58:09Z",
+  "updated": "2026-12-09T14:27:54Z",
   "settings": {
     "about_text": "من یک کارآموز بک‌اند با تمرکز روی پایتون هستم. این روزها در حال یادگیری ساخت API، کار با دیتابیس و اصول نوشتن کد تمیزم و سعی می‌کنم با پروژه‌های کوچک مهارت‌هام رو تقویت کنم. هدفم اینه که کم‌کم وارد تیم‌های حرفه‌ای بشم و روی پروژه‌های واقعی کار کنم.",
     "about_text_en": "I am a backend intern focused on Python. I keep sharpening my skills with small projects and my goal is to join a professional team.",
@@ -15,11 +15,12 @@
     "meta_description": "نمونه‌کارها و مسیر یادگیری ابوالفضل یوسفی در بک‌اند پایتون؛ پروژه‌ها، مهارت‌ها و نوشته‌های فنی. ",
     "site_title": "ابوالفضل یوسفی",
     "stat_months": "۶",
-    "stat_projects": "۶",
+    "stat_projects": "۷",
     "tech_line": "HTML5\nCSS\nPython\nMySQL\nGit\nGitHub",
     "telegram": "https://t.me/abolfazl_yousefi_dev",
     "typing_texts": "من ابوالفضل هستم\nکارآموز بک‌اند با پایتون\nعلاقه‌مند به بک‌اند و دیتابیس\nدر مسیر یادگیری و ساختن پروژه‌های واقعی",
     "typing_texts_en": "I am Abolfazl\nPython backend developer\nBackend & database enthusiast\nLearning by building real projects",
+    "whatsapp": "989917672214",
     "contact_ok_fa": "پیامت رسید ✓ — جوابت رو تا چند روز آینده با ایمیل می‌دم.",
     "contact_ok_en": "Message sent ✓ — I'll reply to you by email soon.",
     "contact_fallback_fa": "ایمیلت باز شد — فقط دکمه‌ی «ارسال» رو بزن تا پیام برسه.",
@@ -137,7 +138,8 @@
         "Python"
       ],
       "resume_description": "طراحی و پیاده‌سازی صفحه‌ی رزومه‌ی شخصی ریسپانسیو با HTML، CSS و JavaScript — همراه با پنل مدیریت و فرم تماس واقعی متصل به Google Apps Script.",
-      "resume_description_en": "Responsive personal resume site built with HTML, CSS and JavaScript — plus a working contact form connected to Google Apps Script."
+      "resume_description_en": "Responsive personal resume site built with HTML, CSS and JavaScript — plus a working contact form connected to Google Apps Script.",
+      "icon": ""
     },
     {
       "id": 2,
@@ -155,7 +157,8 @@
         "MySQL"
       ],
       "resume_description": "پیاده‌سازی بک‌اند شبیه‌ساز سیستم مدیریت بانک با پایتون و MySQL (شامل مدیریت مشتری، حساب و تراکنش).",
-      "resume_description_en": "Backend for a bank management simulator in Python and MySQL — customers, accounts and transactions."
+      "resume_description_en": "Backend for a bank management simulator in Python and MySQL — customers, accounts and transactions.",
+      "icon": ""
     },
     {
       "id": 3,
@@ -171,7 +174,8 @@
         "Python"
       ],
       "resume_description": "ابزار تولید پسوردهای تصادفی و امن با تنظیم طول، حروف، اعداد و کاراکترهای ویژه.",
-      "resume_description_en": "Generates secure random passwords with configurable length, letters, digits and special characters."
+      "resume_description_en": "Generates secure random passwords with configurable length, letters, digits and special characters.",
+      "icon": ""
     },
     {
       "id": 4,
@@ -187,7 +191,8 @@
         "Python"
       ],
       "resume_description": "ابزار تایمر ساده با پایتون برای شمارش معکوس.",
-      "resume_description_en": "A simple Python countdown timer."
+      "resume_description_en": "A simple Python countdown timer.",
+      "icon": ""
     },
     {
       "id": 5,
@@ -203,7 +208,8 @@
         "Python"
       ],
       "resume_description": "ابزار خط فرمان برای رمزنگاری و رمزگشایی متن‌ها و فایل‌ها با استفاده از الگوریتم‌های ساده.",
-      "resume_description_en": "Command-line tool to encrypt and decrypt text and files using simple algorithms."
+      "resume_description_en": "Command-line tool to encrypt and decrypt text and files using simple algorithms.",
+      "icon": ""
     },
     {
       "id": 6,
@@ -219,7 +225,33 @@
         "Python"
       ],
       "resume_description": "بازی کلاسیک با انتخاب تصادفی کامپیوتر، اعتبارسنجی ورودی کاربر، تعیین برنده و امکان خروج با دستور exit.",
-      "resume_description_en": "Classic game with random computer choice, input validation, winner detection and an exit command."
+      "resume_description_en": "Classic game with random computer choice, input validation, winner detection and an exit command.",
+      "icon": ""
+    },
+    {
+      "id": 1796826364828,
+      "title": "تولید کپچای تصویری و صوتی",
+      "title_en": "Image & Audio CAPTCHA Generator",
+      "description": "برنامه‌ای آموزشی با Python که یک کد تصادفی ۸کاراکتری از حروف بزرگ انگلیسی و اعداد می‌سازد و نویسه‌های شبیه‌به‌هم را کنار می‌گذارد. کد به‌صورت تصویر CAPTCHA ذخیره می‌شود و همان کد با gTTS در فایل MP3، حرف‌به‌حرف و به زبان انگلیسی خوانده می‌شود.",
+      "description_en": "An educational Python program that generates an 8-character code from uppercase English letters and digits, excluding look-alike characters. It saves the code as an image CAPTCHA and uses gTTS to create an MP3 that reads the same code character by character in English.",
+      "tags": [
+        "پایتون",
+        "CAPTCHA",
+        "تصویر",
+        "صوت",
+        "gTTS"
+      ],
+      "tags_en": [
+        "Python",
+        "CAPTCHA",
+        "Image",
+        "Audio",
+        "gTTS"
+      ],
+      "icon": "shield",
+      "resume_description": "",
+      "resume_description_en": "",
+      "url": "https://github.com/abolfazlyousefi5/CAPTCHA-Generation"
     }
   ],
   "posts": [
