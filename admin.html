@@ -738,8 +738,22 @@
         "</div>" +
         '<div class="field"><label>خلاصهٔ رزومه برای همین پروژه — فارسی (اختیاری)</label><textarea rows="2" data-f="resume_description">' + esc(p.resume_description || "") + '</textarea></div>' +
         '<div class="field"><label>Résumé description for this project — English (optional)</label><textarea rows="2" dir="ltr" data-f="resume_description_en">' + esc(p.resume_description_en || "") + '</textarea></div>' +
-        '<div class="field"><label>لینک پروژه</label><input type="text" dir="ltr" data-f="url" value="' + esc(p.url) + '" /></div>';
-
+        '<div class="row2">' +
+        
+        '<div class="field">' +
+        '<label>کد آیکون پروژه</label>' +
+        '<input type="text" dir="ltr" data-f="icon" ' +
+        'value="' + esc(p.icon || "code") + '" ' +
+        'placeholder="مثلاً: shield" />' +
+        '<small class="hint">code, shield, lock, terminal, database, globe, gamepad</small>' +
+        '</div>' +
+        
+        '<div class="field">' +
+        '<label>لینک پروژه</label>' +
+        '<input type="text" dir="ltr" data-f="url" value="' + esc(p.url) + '" />' +
+        '</div>' +
+        
+        '</div>';
       d.querySelectorAll("[data-f]").forEach(function (el) {
         el.addEventListener("input", function () {
           var f = el.getAttribute("data-f");
@@ -1659,9 +1673,18 @@
     data.skills.push({ name: "", level: 50 });
     renderSkills(); setStatus("تغییر ذخیره‌نشده…", "");
   });
-  $("#proj-add").addEventListener("click", function () {
-    data.projects.push({ id: Date.now(), title: "", title_en: "", description: "", description_en: "", tags: [], tags_en: [], resume_description: "", resume_description_en: "", url: "" });
-    renderProjects(); updateComputedProjectCount(); setStatus("تغییر ذخیره‌نشده…", "");
+  data.projects.push({
+      id: Date.now(),
+      title: "",
+      title_en: "",
+      description: "",
+      description_en: "",
+      tags: [],
+      tags_en: [],
+      resume_description: "",
+      resume_description_en: "",
+      url: "",
+      icon: "code"
   });
 
   document.querySelectorAll(".tab").forEach(function (t) {
