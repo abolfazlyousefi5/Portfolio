@@ -378,3 +378,46 @@ document.addEventListener("DOMContentLoaded", function () {
     fixBlogLanguageSwitch();
   }
 })();
+
+/* Soft one-time reveal for page content as it enters the viewport. */
+(function () {
+  "use strict";
+  function initScrollReveal() {
+    if (document.body.classList.contains("admin-panel")) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var selector = ["body > section[id]:not(#home)", "body > .skills-wrapper", "main > :not(nav)", "main .grid > *", "#projects .grid > *", "main details"].join(",");
+    var observer = null;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -5% 0px" });
+    }
+    function prepare(el) {
+      if (!el || el.nodeType !== 1 || el.hasAttribute("data-scroll-reveal")) return;
+      el.setAttribute("data-scroll-reveal", "");
+      var siblings = el.parentElement ? Array.prototype.slice.call(el.parentElement.children) : [];
+      el.style.setProperty("--scroll-reveal-delay", Math.min(Math.max(0, siblings.indexOf(el)) * 75, 375) + "ms");
+      if (observer) observer.observe(el); else el.classList.add("is-revealed");
+    }
+    function scan(root) {
+      if (!root) return;
+      if (root.nodeType === 1 && root.matches(selector)) prepare(root);
+      if (root.querySelectorAll) root.querySelectorAll(selector).forEach(prepare);
+    }
+    if (!observer) return;
+    document.documentElement.classList.add("has-scroll-reveal");
+    scan(document);
+    if (window.MutationObserver && document.body) {
+      var mutations = new MutationObserver(function (records) {
+        records.forEach(function (record) { record.addedNodes.forEach(function (node) { if (node.nodeType === 1) scan(node); }); });
+      });
+      mutations.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initScrollReveal, { once: true });
+  else initScrollReveal();
+})();
