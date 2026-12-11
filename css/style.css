@@ -367,3 +367,22 @@ footer a { text-decoration: none; }
 html.st-scrolling{scroll-behavior:auto !important}
 @media(max-width:420px){#scrollToTop{inset-inline-end:12px;bottom:18px;width:50px;height:50px}}
 @media(prefers-reduced-motion:reduce){#scrollToTop{transition:opacity .01ms,visibility .01ms;transform:none}#scrollToTop.is-visible{transform:none}}
+
+/* Reveal content gently as it enters the viewport (progressive enhancement). */
+html.has-scroll-reveal [data-scroll-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(.99);
+  filter: blur(3px);
+  transition: opacity 720ms cubic-bezier(.22, 1, .36, 1), transform 720ms cubic-bezier(.22, 1, .36, 1), filter 720ms cubic-bezier(.22, 1, .36, 1);
+  transition-delay: var(--scroll-reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+html.has-scroll-reveal [data-scroll-reveal].is-revealed {
+  opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); will-change: auto;
+}
+@media (max-width: 640px) {
+  html.has-scroll-reveal [data-scroll-reveal] { transform: translate3d(0, 20px, 0) scale(.995); transition-duration: 620ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.has-scroll-reveal [data-scroll-reveal], html.has-scroll-reveal [data-scroll-reveal].is-revealed { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; will-change: auto !important; }
+}
