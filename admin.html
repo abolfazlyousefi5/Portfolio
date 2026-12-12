@@ -195,16 +195,8 @@
     <div id="tab-comments" class="hide" hidden>
       <div class="card">
         <h2>مدیریت دیدگاه‌های وبلاگ</h2>
-        <p class="bc-admin-intro">دیدگاه‌ها تا زمان تأیید عمومی نمی‌شوند. رمز مدیریت دیدگاه‌ها را از Script Properties پروژهٔ Apps Script بردارید و فقط در این فیلد وارد کنید؛ این رمز در مرورگر ذخیره نمی‌شود.</p>
-        <form id="bc-admin-form" class="bc-admin-form" autocomplete="off">
-          <div class="field">
-            <label for="bc-admin-key">رمز مدیریتی دیدگاه‌ها</label>
-            <input id="bc-admin-key" name="adminKey" type="password" autocomplete="new-password" dir="ltr" required />
-          </div>
-          <button class="btn btn-primary" id="bc-admin-load" type="submit">بارگذاری نظرهای در انتظار</button>
-        </form>
-        <div id="bc-admin-status" class="bc-admin-status" role="status" aria-live="polite">برای دیدن دیدگاه‌های در انتظار، رمز را وارد و بارگذاری را بزنید.</div>
-        <div id="bc-admin-list"></div>
+        <p class="lead">پنل امن دیدگاه‌ها در صفحهٔ جداگانهٔ Apps Script باز می‌شود تا پاسخ‌ها از مسیر داخلی Google دریافت شوند.</p>
+        <a class="btn btn-primary" href="https://script.google.com/macros/s/AKfycby2lCT0B-h7j4uZGePbgHk3C75lZittTzw7M84f6CkZcL1i7lEwqiVrksEIf7aj1C_O/exec?view=admin" target="_blank" rel="noopener noreferrer">باز کردن پنل مدیریت دیدگاه‌ها</a>
       </div>
     </div>
 
@@ -419,7 +411,7 @@
   var MSG_API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + MSG_PATH;
 
   /* ---------- Google Apps Script (پیام‌های فرم) ---------- */
-  var GAS = "https://script.google.com/macros/s/AKfycbzmylU7Ox7W3R_yVxpHpq4ZROPcbN8SLYdPHxbBkY-6OPVgb0p0OLUqdywakQZjksAQ/exec";
+  var GAS = "https://script.google.com/macros/s/AKfycbyz7C8V7zp74RDJmi4X-lWhSEb06QmgxxF0-UKoAa4wcZyZLC8OdfaCsqlB25K9wqMk/exec";
   var GAS_KEY = "ay-2026-panel";
   var TOKEN_KEY = "gh_pat_portfolio";
 
@@ -1775,192 +1767,15 @@
 })();
 </script>
 <script>
-/* ---------- مدیریت دیدگاه‌های وبلاگ ---------- */
-(function () {
-  "use strict";
-
-  var ENDPOINT = "https://script.google.com/macros/s/AKfycby2lCT0B-h7j4uZGePbgHk3C75lZittTzw7M84f6CkZcL1i7lEwqiVrksEIf7aj1C_O/exec";
-  var frameName = "bc-admin-transport";
-  var callbacks = Object.create(null);
-  var panel = document.getElementById("tab-comments");
-  var tabButton = document.getElementById("bc-comments-tab");
-  var form = document.getElementById("bc-admin-form");
-  var keyInput = document.getElementById("bc-admin-key");
-  var loadButton = document.getElementById("bc-admin-load");
-  var statusBox = document.getElementById("bc-admin-status");
-  var listBox = document.getElementById("bc-admin-list");
-
-  if (!panel || !tabButton || !form || !keyInput || !loadButton || !statusBox || !listBox) {
-    console.error("Comments admin: required elements are missing.");
-    return;
-  }
-
-  function getFrame() {
-    var frame = document.getElementById(frameName);
-    if (!frame) {
-      frame = document.createElement("iframe");
-      frame.id = frameName;
-      frame.name = frameName;
-      frame.title = "پاسخ Apps Script";
-      frame.setAttribute("aria-hidden", "true");
-      frame.style.cssText = "position:absolute;width:1px;height:1px;left:-10000px;top:auto;border:0";
-      document.body.appendChild(frame);
-    }
-    return frame;
-  }
-
-  function isAppsScriptOrigin(origin) {
-    try {
-      var host = new URL(origin).hostname.toLowerCase();
-      return host === "script.google.com" || host === "script.googleusercontent.com" || host.endsWith(".googleusercontent.com");
-    } catch (e) { return false; }
-  }
-
-  window.addEventListener("message", function (event) {
-    if (!isAppsScriptOrigin(event.origin)) return;
-    var message = event.data;
-    if (!message || message.channel !== "blog-comments" || !message.payload) return;
-    var requestId = message.payload.requestId;
-    if (!requestId || !callbacks[requestId]) return;
-    var callback = callbacks[requestId];
-    delete callbacks[requestId];
-    callback(message.payload);
-  });
-
-  function makeRequestId() {
-    if (window.crypto && window.crypto.getRandomValues) {
-      var bytes = new Uint8Array(18);
-      window.crypto.getRandomValues(bytes);
-      return Array.prototype.map.call(bytes, function (n) { return n.toString(16).padStart(2, "0"); }).join("");
-    }
-    return Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
-  }
-
-  function post(payload, callback) {
-    var requestId = makeRequestId();
-    payload.requestId = requestId;
-    callbacks[requestId] = callback;
-    var requestForm = document.createElement("form");
-    requestForm.method = "post";
-    requestForm.action = ENDPOINT;
-    requestForm.target = frameName;
-    requestForm.style.display = "none";
-    Object.keys(payload).forEach(function (name) {
-      var input = document.createElement("input");
-      input.type = "hidden";
-      input.name = name;
-      input.value = String(payload[name]);
-      requestForm.appendChild(input);
-    });
-    getFrame();
-    document.body.appendChild(requestForm);
-    requestForm.submit();
-    window.setTimeout(function () { requestForm.remove(); }, 1200);
-    window.setTimeout(function () {
-      if (!callbacks[requestId]) return;
-      delete callbacks[requestId];
-      callback({ ok: false, error: "timeout", requestId: requestId });
-    }, 20000);
-  }
-
-  function setStatus(text, kind) {
-    statusBox.textContent = text;
-    if (kind) statusBox.setAttribute("data-kind", kind);
-    else statusBox.removeAttribute("data-kind");
-  }
-
-  function loadPending() {
-    var adminKey = keyInput.value.trim();
-    if (!adminKey) { setStatus("رمز مدیریتی را وارد کنید.", "err"); keyInput.focus(); return; }
-    loadButton.disabled = true;
-    setStatus("در حال دریافت دیدگاه‌های در انتظار…");
-    listBox.replaceChildren();
-    post({ action: "admin-list", adminKey: adminKey }, function (result) {
-      loadButton.disabled = false;
-      if (!result.ok) {
-        setStatus(result.error === "admin-denied" ? "رمز مدیریتی اشتباه است یا در Script Properties تنظیم نشده." : "دریافت دیدگاه‌ها ناموفق بود: " + (result.error || "خطای نامشخص"), "err");
-        return;
-      }
-      render(Array.isArray(result.items) ? result.items : []);
-    });
-  }
-
-  function render(items) {
-    listBox.replaceChildren();
-    if (!items.length) { setStatus("دیدگاهی در انتظار تأیید نیست.", "ok"); return; }
-    setStatus(items.length + " دیدگاه در انتظار بررسی است.", "ok");
-    items.forEach(function (item) {
-      var card = document.createElement("article");
-      card.className = "bc-comment-card";
-      var head = document.createElement("div");
-      head.className = "bc-comment-head";
-      var identity = document.createElement("div");
-      var name = document.createElement("div");
-      name.className = "bc-comment-name";
-      name.textContent = item.name || "بدون نام";
-      var meta = document.createElement("div");
-      meta.className = "bc-comment-meta";
-      meta.textContent = (item.lang === "en" ? "English" : "فارسی") + " · " + (item.slug || "") + (item.createdAt ? " · " + item.createdAt : "");
-      identity.appendChild(name);
-      identity.appendChild(meta);
-      var stars = document.createElement("span");
-      stars.className = "bc-comment-stars";
-      var rating = Math.max(0, Math.min(5, Number(item.stars) || 0));
-      stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
-      stars.setAttribute("aria-label", rating + " از ۵ ستاره");
-      head.appendChild(identity);
-      head.appendChild(stars);
-      var text = document.createElement("p");
-      text.className = "bc-comment-text";
-      text.textContent = item.text || "";
-      var actions = document.createElement("div");
-      actions.className = "bc-comment-actions";
-      [["approved", "تأیید و انتشار", "btn btn-primary btn-sm"], ["rejected", "رد دیدگاه", "btn btn-ghost btn-sm"]].forEach(function (choice) {
-        var button = document.createElement("button");
-        button.type = "button";
-        button.className = choice[2];
-        button.textContent = choice[1];
-        button.dataset.decision = choice[0];
-        button.dataset.id = item.id || "";
-        actions.appendChild(button);
-      });
-      card.appendChild(head);
-      card.appendChild(text);
-      card.appendChild(actions);
-      listBox.appendChild(card);
-    });
-  }
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    loadPending();
-  });
-
-  listBox.addEventListener("click", function (event) {
-    var button = event.target.closest("button[data-decision]");
-    if (!button) return;
-    var adminKey = keyInput.value.trim();
-    if (!adminKey) { setStatus("رمز مدیریتی را دوباره وارد کنید.", "err"); return; }
-    button.disabled = true;
-    setStatus(button.dataset.decision === "approved" ? "در حال تأیید دیدگاه…" : "در حال ثبت رد دیدگاه…");
-    post({ action: "admin-moderate", adminKey: adminKey, id: button.dataset.id, decision: button.dataset.decision }, function (result) {
-      if (!result.ok) {
-        button.disabled = false;
-        setStatus("ثبت تصمیم ناموفق بود: " + (result.error || "خطای نامشخص"), "err");
-        return;
-      }
-      setStatus("تصمیم ذخیره شد؛ فهرست در حال به‌روزرسانی است…", "ok");
-      loadPending();
-    });
-  });
-
-  /* اتصال مستقل به تب موجود: کد اصلی پنل تغییر نمی‌کند. */
-  document.querySelectorAll("#panel .tabs .tab").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      var isCommentsTab = tab === tabButton || tab.getAttribute("data-tab") === "comments";
-      panel.classList.toggle("hide", !isCommentsTab);
-      panel.hidden = !isCommentsTab;
-      if (isCommentsTab && !listBox.childElementCount) setStatus("رمز را وارد کنید و «بارگذاری نظرهای در انتظار» را بزنید.");
+/* نمایش پنل لینک دیدگاه‌ها؛ هیچ درخواست cross-origin از این صفحه ارسال نمی‌شود. */
+(function(){
+  var panel=document.getElementById("tab-comments");
+  if(!panel)return;
+  document.querySelectorAll("#panel .tabs .tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      var active=tab.getAttribute("data-tab")==="comments";
+      panel.classList.toggle("hide",!active);
+      panel.hidden=!active;
     });
   });
 })();
@@ -1973,5 +1788,5 @@
       <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg>
     </a>
   </div>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a68d25b32a94b097',t:'MTc5NzA4Mjg5Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a68d25b32a94b097',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
