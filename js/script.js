@@ -519,10 +519,22 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!frame) { frame = document.createElement("iframe"); frame.id = frameName; frame.name = frameName; frame.title = "comment submission"; frame.style.cssText = "position:absolute;width:1px;height:1px;left:-9999px;border:0"; document.body.appendChild(frame); }
     return frame;
   }
+  function isAppsScriptOrigin(origin) {
+    try {
+      var parsed = new URL(origin);
+      var host = parsed.hostname.toLowerCase();
+      return parsed.protocol === "https:" && (host === "script.google.com" || host === "script.googleusercontent.com" || host.endsWith(".googleusercontent.com"));
+    } catch (e) { return false; }
+  }
   window.addEventListener("message", function (ev) {
-    var frame = document.getElementById(frameName); if (!frame || ev.source !== frame.contentWindow) return;
-    var msg = ev.data; if (!msg || msg.channel !== "blog-comments" || !msg.payload) return;
-    var cb = callbacks[msg.payload.requestId]; if (!cb) return; delete callbacks[msg.payload.requestId]; cb(msg.payload);
+    // Apps Script HtmlService adds nested frames, so the sender is not necessarily our outer iframe.
+    if (!isAppsScriptOrigin(ev.origin)) return;
+    var msg = ev.data;
+    if (!msg || msg.channel !== "blog-comments" || !msg.payload || !msg.payload.requestId) return;
+    var cb = callbacks[msg.payload.requestId];
+    if (!cb) return;
+    delete callbacks[msg.payload.requestId];
+    cb(msg.payload);
   });
   function post(payload, done) {
     var rid = "r" + Date.now().toString(36) + Math.random().toString(36).slice(2,8); payload.requestId = rid; callbacks[rid] = done;
