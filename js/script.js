@@ -421,3 +421,136 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initScrollReveal, { once: true });
   else initScrollReveal();
 })();
+
+
+/* Paste this block at the end of js/script.js. */
+(function () {
+  "use strict";
+  var ENDPOINT = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+  var CALLBACK = "blogCommentsReceive";
+  var frameName = "blog-comment-submit-frame";
+  var callbacks = {};
+  var IS_EN = (document.documentElement.lang || "fa").slice(0, 2).toLowerCase() === "en";
+  var T = IS_EN ? {
+    title: "Comments & ratings", intro: "Only approved comments appear here.", average: "Average rating", count: "approved comments",
+    empty: "No approved comments yet. Be the first to share your thoughts.", form: "Leave a comment", name: "Your name", rating: "Your rating",
+    comment: "Your comment", submit: "Submit for review", privacy: "No email address is required. Your comment appears after moderation.",
+    pending: "Thanks! Your comment has been submitted and will appear after approval.", invalid: "Please add your name, choose 1–5 stars, and write at least 10 characters.",
+    cooldown: "Please wait a few seconds before submitting again.", error: "Could not submit right now. Please try again later.", loading: "Loading approved comments…", failed: "Comments could not be loaded."
+  } : {
+    title: "دیدگاه‌ها و امتیازها", intro: "فقط نظرهای تأییدشده اینجا نمایش داده می‌شوند.", average: "میانگین امتیاز", count: "نظر تأییدشده",
+    empty: "هنوز نظری ثبت نشده؛ اولین نفری باش که دیدگاهش را می‌نویسد.", form: "ثبت دیدگاه", name: "نام نمایشی شما", rating: "امتیاز شما",
+    comment: "نظر شما", submit: "ارسال برای بررسی", privacy: "ایمیل لازم نیست. نظر پس از بررسی و تأیید نمایش داده می‌شود.",
+    pending: "ممنون از نظرت! پس از بررسی و تأیید مدیر نمایش داده می‌شود.", invalid: "نام را بنویس، از ۱ تا ۵ ستاره انتخاب کن و نظر را دست‌کم ۱۰ نویسه بنویس.",
+    cooldown: "چند ثانیه صبر کن و دوباره تلاش کن.", error: "فعلاً ارسال انجام نشد؛ کمی بعد دوباره تلاش کن.", loading: "در حال دریافت نظرهای تأییدشده…", failed: "بارگذاری نظرها ممکن نشد."
+  };
+  if (ENDPOINT.indexOf("https://script.google.com/macros/s/") !== 0) return;
+  if (document.body.classList.contains("admin-panel")) return;
+  var match = (location.pathname || "").match(/\/(en-)?blog\/([a-z0-9][a-z0-9-]{0,79})\.html$/i);
+  if (!match) return;
+  var slug = match[2].toLowerCase();
+  var lang = match[1] ? "en" : "fa";
+  var body = document.getElementById("p-body");
+  if (!body || document.getElementById("blog-comments")) return;
+
+  var panel = document.createElement("section");
+  panel.id = "blog-comments"; panel.className = "blog-comments"; panel.setAttribute("aria-labelledby", "bc-title");
+  panel.innerHTML = '<h2 id="bc-title"></h2><p class="bc-intro"></p><div class="bc-summary" aria-live="polite"></div><div class="bc-list" aria-live="polite"></div><form class="bc-form" novalidate><div class="bc-form-title"></div><div class="bc-field"><label class="bc-name-label"></label><input name="name" type="text" minlength="2" maxlength="60" autocomplete="name" required></div><div class="bc-field"><label class="bc-rating-label"></label><div class="bc-rating" role="group"></div><input type="hidden" name="stars" value="0"></div><div class="bc-field"><label class="bc-comment-label"></label><textarea name="text" minlength="10" maxlength="1000" required></textarea></div><div class="bc-honeypot" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div><div class="bc-actions"><button class="bc-submit" type="submit"></button><span class="bc-status" role="status" aria-live="polite"></span></div><p class="bc-privacy"></p></form>';
+  body.insertAdjacentElement("afterend", panel);
+  panel.querySelector("#bc-title").textContent = T.title;
+  panel.querySelector(".bc-intro").textContent = T.intro;
+  panel.querySelector(".bc-form-title").textContent = T.form;
+  panel.querySelector(".bc-name-label").textContent = T.name;
+  panel.querySelector(".bc-rating-label").textContent = T.rating;
+  panel.querySelector(".bc-comment-label").textContent = T.comment;
+  panel.querySelector('[name="name"]').placeholder = IS_EN ? "e.g. Alex" : "مثلاً: علی";
+  panel.querySelector('[name="text"]').placeholder = IS_EN ? "Write at least 10 characters…" : "نظر خودت را بنویس…";
+  panel.querySelector(".bc-submit").textContent = T.submit;
+  panel.querySelector(".bc-privacy").textContent = T.privacy;
+  var list = panel.querySelector(".bc-list");
+  var summary = panel.querySelector(".bc-summary");
+  var status = panel.querySelector(".bc-status");
+  var form = panel.querySelector("form");
+  var ratingInput = form.querySelector('[name="stars"]');
+  var ratingBox = panel.querySelector(".bc-rating");
+  var selected = 0;
+  for (var n = 1; n <= 5; n++) {
+    var star = document.createElement("button"); star.type = "button"; star.className = "bc-star-btn";
+    star.textContent = "★"; star.dataset.rating = String(n); star.setAttribute("aria-label", String(n) + (IS_EN ? " stars" : " ستاره"));
+    ratingBox.appendChild(star);
+  }
+  function paintStars() {
+    ratingBox.querySelectorAll(".bc-star-btn").forEach(function (b) {
+      var on = Number(b.dataset.rating) <= selected; b.classList.toggle("is-selected", on); b.setAttribute("aria-pressed", String(on));
+    });
+    ratingInput.value = String(selected);
+  }
+  ratingBox.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-rating]"); if (!b) return; selected = Number(b.dataset.rating); paintStars();
+  });
+  function say(msg, kind) { status.textContent = msg; status.className = "bc-status" + (kind ? " " + kind : ""); }
+  function render(items) {
+    list.replaceChildren();
+    if (!items.length) { var empty = document.createElement("div"); empty.className = "bc-empty"; empty.textContent = T.empty; list.appendChild(empty); summary.textContent = ""; return; }
+    var sum = items.reduce(function (a, c) { return a + (Number(c.stars) || 0); }, 0);
+    summary.textContent = T.average + ": " + (sum / items.length).toFixed(1) + " / 5 · " + items.length + " " + T.count;
+    items.forEach(function (c) {
+      var item = document.createElement("article"); item.className = "bc-item";
+      var head = document.createElement("div"); head.className = "bc-item-head";
+      var who = document.createElement("span"); who.className = "bc-author"; who.textContent = c.name || (IS_EN ? "Visitor" : "بازدیدکننده");
+      var date = document.createElement("time"); date.className = "bc-date";
+      if (c.createdAt) { date.dateTime = c.createdAt; var dt = new Date(c.createdAt); date.textContent = isNaN(dt.getTime()) ? "" : dt.toLocaleDateString(IS_EN ? "en-US" : "fa-IR", { year:"numeric", month:"short", day:"numeric" }); }
+      var stars = document.createElement("span"); stars.className = "bc-stars"; var score = Math.max(0, Math.min(5, Number(c.stars) || 0)); stars.textContent = "★".repeat(score) + "☆".repeat(5-score); stars.setAttribute("aria-label", score + "/5");
+      head.appendChild(who); head.appendChild(date); head.appendChild(stars);
+      var text = document.createElement("p"); text.className = "bc-comment"; text.textContent = c.text || "";
+      item.appendChild(head); item.appendChild(text); list.appendChild(item);
+    });
+  }
+  function getClientId() {
+    try { var id = localStorage.getItem("blog_comments_client_id"); if (id) return id; } catch (e) {}
+    var bytes = new Uint8Array(16);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes); else for (var i=0;i<bytes.length;i++) bytes[i]=Math.floor(Math.random()*256);
+    var id2 = Array.prototype.map.call(bytes, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    try { localStorage.setItem("blog_comments_client_id", id2); } catch (e) {}
+    return id2;
+  }
+  function ensureFrame() {
+    var frame = document.getElementById(frameName);
+    if (!frame) { frame = document.createElement("iframe"); frame.id = frameName; frame.name = frameName; frame.title = "comment submission"; frame.style.cssText = "position:absolute;width:1px;height:1px;left:-9999px;border:0"; document.body.appendChild(frame); }
+    return frame;
+  }
+  window.addEventListener("message", function (ev) {
+    var frame = document.getElementById(frameName); if (!frame || ev.source !== frame.contentWindow) return;
+    var msg = ev.data; if (!msg || msg.channel !== "blog-comments" || !msg.payload) return;
+    var cb = callbacks[msg.payload.requestId]; if (!cb) return; delete callbacks[msg.payload.requestId]; cb(msg.payload);
+  });
+  function post(payload, done) {
+    var rid = "r" + Date.now().toString(36) + Math.random().toString(36).slice(2,8); payload.requestId = rid; callbacks[rid] = done;
+    var f = document.createElement("form"); f.method = "post"; f.action = ENDPOINT; f.target = frameName; f.style.display = "none";
+    Object.keys(payload).forEach(function (k) { var i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = String(payload[k]); f.appendChild(i); });
+    ensureFrame(); document.body.appendChild(f); f.submit(); setTimeout(function () { f.remove(); }, 1500);
+    setTimeout(function () { if (callbacks[rid]) { delete callbacks[rid]; done({ ok:false, error:"timeout" }); } }, 18000);
+  }
+  function loadApproved() {
+    list.innerHTML = ""; var loading = document.createElement("div"); loading.className="bc-empty"; loading.textContent=T.loading; list.appendChild(loading);
+    var old = document.getElementById("bc-public-jsonp"); if (old) old.remove();
+    window[CALLBACK] = function (data) { render(data && data.ok && Array.isArray(data.items) ? data.items : []); };
+    var s = document.createElement("script"); s.id="bc-public-jsonp"; s.async=true;
+    s.src = ENDPOINT + "?action=list&slug=" + encodeURIComponent(slug) + "&lang=" + lang + "&t=" + Date.now();
+    s.onerror = function () { list.replaceChildren(); var e=document.createElement("div");e.className="bc-load-error";e.textContent=T.failed;list.appendChild(e); };
+    document.head.appendChild(s);
+  }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault(); say("");
+    var name = form.elements.name.value.trim(), text = form.elements.text.value.trim(), stars = Number(ratingInput.value);
+    if (name.length < 2 || name.length > 60 || text.length < 10 || text.length > 1000 || stars < 1 || stars > 5) { say(T.invalid,"error"); return; }
+    var btn = form.querySelector(".bc-submit"); btn.disabled = true;
+    post({ action:"submit", slug:slug, lang:lang, name:name, text:text, stars:stars, website:form.elements.website.value, clientId:getClientId() }, function (res) {
+      btn.disabled = false;
+      if (res.ok) { form.reset(); selected=0; paintStars(); say(T.pending,"ok"); }
+      else if (res.error === "cooldown") say(T.cooldown,"error");
+      else say(T.error,"error");
+    });
+  });
+  loadApproved();
+})();
