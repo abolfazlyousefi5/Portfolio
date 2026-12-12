@@ -411,8 +411,10 @@
   var MSG_API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + MSG_PATH;
 
   /* ---------- Google Apps Script (پیام‌های فرم) ---------- */
-  var GAS = "https://script.google.com/macros/s/AKfycbwnzrQ5s2tZ18kcskbEAjnQx3X505yxFcPx8QrVUoJ7IdGxuaSrr1lbaK65pymejWS7/exec";
-  var GAS_KEY = "ay-2026-panel";
+  var GAS = "https://script.google.com/macros/s/AKfycbyz7C8V7zp74RDJmi4X-lWhSEb06QmgxxF0-UKoAa4wcZyZLC8OdfaCsqlB25K9wqMk/exec";
+  function requestGasAdminKey() {
+    return window.prompt("برای تغییر وضعیت یا حذف پیام، کلید مدیریت پیام‌ها را وارد کنید:");
+  }
   var TOKEN_KEY = "gh_pat_portfolio";
 
   function readSessionToken() {
@@ -936,7 +938,9 @@
       d.querySelector("[data-toggle]").addEventListener("click", function () {
         var next = !m.read;
         setStatus("در حال ذخیره…", "");
-        gasPost({ action: "update", key: GAS_KEY, id: m.id, read: next })
+        var adminKey = requestGasAdminKey();
+        if (!adminKey) { setStatus("عملیات لغو شد.", ""); return; }
+        gasPost({ action: "update", key: adminKey, id: m.id, read: next })
           .then(function (r) {
             if (!r || !r.ok) throw new Error("no");
             m.read = next;
@@ -948,7 +952,9 @@
       d.querySelector("[data-del]").addEventListener("click", function () {
         if (!confirm("این پیام از Google Sheet حذف شود؟")) return;
         setStatus("در حال حذف…", "");
-        gasPost({ action: "delete", key: GAS_KEY, id: m.id })
+        var adminKey = requestGasAdminKey();
+        if (!adminKey) { setStatus("عملیات لغو شد.", ""); return; }
+        gasPost({ action: "delete", key: adminKey, id: m.id })
           .then(function (r) {
             if (!r || !r.ok) throw new Error("no");
             setStatus("حذف شد ✓", "ok");
