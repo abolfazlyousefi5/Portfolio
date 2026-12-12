@@ -386,3 +386,28 @@ html.has-scroll-reveal [data-scroll-reveal].is-revealed {
 @media (prefers-reduced-motion: reduce) {
   html.has-scroll-reveal [data-scroll-reveal], html.has-scroll-reveal [data-scroll-reveal].is-revealed { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; will-change: auto !important; }
 }
+
+
+/* Blog comments and star ratings */
+.blog-comments{margin:34px 0 20px;padding:22px;background:#23262F;border:1px solid #303541;border-radius:16px;color:#E5E7EB}
+.blog-comments h2{font-size:21px;margin:0 0 6px;color:#fff}
+.bc-intro,.bc-summary,.bc-privacy{font-size:13px;color:#9AA2AE;line-height:1.9}
+.bc-summary{margin:8px 0 18px}.bc-summary strong{color:#FFB36D}.bc-list{display:grid;gap:10px;margin:14px 0 24px}
+.bc-item{background:#1B2028;border:1px solid #303541;border-radius:12px;padding:14px 16px}
+.bc-item-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bc-author{font-weight:700;color:#fff}.bc-date{font-size:11px;color:#8D96A4;direction:ltr}
+.bc-stars{color:#FFB547;letter-spacing:2px;white-space:nowrap}.bc-comment{margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;color:#D7DCE5}
+.bc-empty,.bc-load-error{padding:14px;text-align:center;color:#8D96A4;font-size:13px;background:#1B2028;border-radius:10px}
+.bc-form{border-top:1px solid #343A46;padding-top:18px}.bc-form-title{font-size:16px;font-weight:700;margin-bottom:12px;color:#fff}
+.bc-field{margin-bottom:12px}.bc-field label{display:block;font-size:13px;color:#D7DCE5;margin-bottom:5px}
+.bc-field input,.bc-field textarea{width:100%;background:#181C23;border:1px solid #3A414E;border-radius:9px;padding:10px 12px;color:#F5F6F8;font:inherit;font-size:14px}
+.bc-field input:focus,.bc-field textarea:focus{outline:2px solid rgba(255,106,61,.35);border-color:#FF6A3D}
+.bc-field textarea{min-height:120px;resize:vertical;line-height:1.8}
+.bc-rating{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:5px}
+.bc-star-btn{border:0;background:transparent;color:#68717E;font-size:28px;line-height:1;padding:2px;cursor:pointer}
+.bc-star-btn.is-selected,.bc-star-btn:hover{color:#FFB547}
+.bc-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.bc-submit{border:0;border-radius:9px;background:#FF6A3D;color:#fff;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.bc-submit:disabled{opacity:.55;cursor:wait}.bc-status{font-size:13px;color:#AAB2BF;line-height:1.8}.bc-status.ok{color:#70D6A5}.bc-status.error{color:#FF8A80}
+.bc-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important}
+@media(max-width:600px){.blog-comments{padding:16px;border-radius:12px}.bc-item{padding:12px}.bc-form-title{font-size:15px}}
