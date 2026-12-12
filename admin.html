@@ -170,7 +170,23 @@
       <button class="tab" data-tab="blog">بلاگ</button>
       <button class="tab" data-tab="messages">پیام‌ها<span class="count-badge hide" id="msg-badge">۰</span></button>
       <button class="tab" data-tab="access">دسترسی</button>
+      <!-- Add this button inside the existing .tabs, next to the Blog tab. -->
+    <button class="tab" data-tab="comments">نظرهای وبلاگ</button>
+    
+    <!-- Add this panel inside #panel, alongside the other #tab-* panels. -->
+    <div id="tab-comments" class="hide">
+      <div class="card">
+        <h2>🛡️ بررسی نظرهای وبلاگ</h2>
+        <p class="lead">نظرها تا زمان تأیید منتشر نمی‌شوند. رمز مدیریتی این بخش را در Script Properties پروژهٔ Apps Script گذاشته‌ای؛ اینجا واردش کن.</p>
+        <div class="row2" style="align-items:end;margin-top:14px">
+          <div class="field"><label for="bc-admin-key">رمز مدیریتی نظرها</label><input id="bc-admin-key" type="password" autocomplete="off" dir="ltr" placeholder="BLOG_COMMENTS_ADMIN_KEY"></div>
+          <button class="btn btn-primary" id="bc-admin-load" type="button">بارگذاری نظرهای در انتظار</button>
+        </div>
+        <div id="bc-admin-status" class="status" role="status" style="margin:8px 0 14px"></div>
+        <div id="bc-admin-list"></div>
+      </div>
     </div>
+        </div>
 
     <div id="tab-site"></div>
 
@@ -1745,5 +1761,76 @@
       <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg>
     </a>
   </div>
+
+  (function () {
+  "use strict";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycby2lCT0B-h7j4uZGePbgHk3C75lZittTzw7M84f6CkZcL1i7lEwqiVrksEIf7aj1C_O/exec";
+  var key = "";
+  var frameName = "bc-admin-transport";
+  var callbacks = {};
+  function frame() {
+    var f = document.getElementById(frameName);
+    if (!f) { f=document.createElement("iframe");f.id=frameName;f.name=frameName;f.title="moderation response";f.style.cssText="position:absolute;width:1px;height:1px;left:-9999px;border:0";document.body.appendChild(f); }
+    return f;
+  }
+  window.addEventListener("message", function (ev) {
+    var f=document.getElementById(frameName); if(!f || ev.source!==f.contentWindow) return;
+    var m=ev.data; if(!m || m.channel!=="blog-comments" || !m.payload) return;
+    var cb=callbacks[m.payload.requestId]; if(cb){delete callbacks[m.payload.requestId];cb(m.payload);}
+  });
+  function post(payload, done) {
+    var rid="a"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);payload.requestId=rid;callbacks[rid]=done;
+    var f=document.createElement("form");f.method="post";f.action=ENDPOINT;f.target=frameName;f.style.display="none";
+    Object.keys(payload).forEach(function(k){var i=document.createElement("input");i.type="hidden";i.name=k;i.value=String(payload[k]);f.appendChild(i);});
+    frame();document.body.appendChild(f);f.submit();setTimeout(function(){f.remove();},1500);
+    setTimeout(function(){if(callbacks[rid]){delete callbacks[rid];done({ok:false,error:"timeout"});}},18000);
+  }
+  var box=document.getElementById("bc-admin-list"), status=document.getElementById("bc-admin-status"), keyInput=document.getElementById("bc-admin-key");
+  if(!box || !status || !keyInput) return;
+  function msg(text,kind){status.textContent=text;status.className="status"+(kind?" "+kind:"");}
+  function load(){
+    key=keyInput.value.trim(); if(key.length<20){msg("رمز مدیریتی معتبر را وارد کن.","err");return;}
+    msg("در حال دریافت…");box.replaceChildren();
+    post({action:"admin-list",adminKey:key},function(res){
+      if(!res.ok){msg(res.error==="admin-denied"?"رمز مدیریتی درست نیست.":"دریافت نظرها انجام نشد.","err");return;}
+      render(Array.isArray(res.items)?res.items:[]);
+    });
+  }
+  function render(items){
+    box.replaceChildren();
+    if(!items.length){msg("نظر در انتظار تأیید وجود ندارد.","ok");return;}
+    msg(items.length+" نظر در انتظار بررسی است.","ok");
+    items.forEach(function(item){
+      var card=document.createElement("article");card.className="msg";card.style.borderRightColor="#FF6A3D";
+      var head=document.createElement("div");head.className="msg-head";
+      var who=document.createElement("div");who.className="msg-who";
+      var avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=(item.name||"؟").slice(0,1);
+      var info=document.createElement("div");var name=document.createElement("div");name.className="msg-name";name.textContent=item.name||"بدون نام";
+      var meta=document.createElement("div");meta.className="msg-mail";meta.textContent=(item.lang==="en"?"English":"فارسی")+" · "+(item.slug||"");
+      info.appendChild(name);info.appendChild(meta);who.appendChild(avatar);who.appendChild(info);head.appendChild(who);
+      var stars=document.createElement("span");stars.className="bc-stars";var n=Math.max(0,Math.min(5,Number(item.stars)||0));stars.textContent="★".repeat(n)+"☆".repeat(5-n);head.appendChild(stars);
+      var text=document.createElement("p");text.className="msg-body";text.textContent=item.text||"";
+      var actions=document.createElement("div");actions.className="msg-actions";
+      [["approved","تأیید و انتشار","btn btn-primary btn-sm"],["rejected","رد نظر","btn btn-ghost btn-sm"]].forEach(function(pair){var b=document.createElement("button");b.type="button";b.className=pair[2];b.textContent=pair[1];b.dataset.decision=pair[0];b.dataset.id=item.id;actions.appendChild(b);});
+      card.appendChild(head);card.appendChild(text);card.appendChild(actions);box.appendChild(card);
+    });
+  }
+  document.getElementById("bc-admin-load").addEventListener("click",load);
+  box.addEventListener("click",function(ev){
+    var b=ev.target.closest("button[data-decision]");if(!b)return;
+    b.disabled=true;msg("در حال ذخیرهٔ تصمیم…");
+    post({action:"admin-moderate",adminKey:key,id:b.dataset.id,decision:b.dataset.decision},function(res){
+      if(!res.ok){b.disabled=false;msg(res.error==="admin-denied"?"اجازهٔ تأیید نداریم؛ رمز را دوباره وارد کن.":"ذخیره انجام نشد.","err");return;}
+      load();
+    });
+  });
+  document.querySelectorAll(".tabs .tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      var target=tab.getAttribute("data-tab");
+      var comments=document.getElementById("tab-comments");if(comments)comments.classList.toggle("hide",target!=="comments");
+      if(target==="comments" && box.childElementCount===0) msg("رمز را وارد کن و «بارگذاری» را بزن.");
+    });
+  });
+})();
 </body>
 </html>
