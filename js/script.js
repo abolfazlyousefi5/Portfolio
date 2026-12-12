@@ -426,7 +426,7 @@ document.addEventListener("DOMContentLoaded", function () {
 /* Paste this block at the end of js/script.js. */
 (function () {
   "use strict";
-  var ENDPOINT = "https://script.google.com/macros/s/AKfycby2lCT0B-h7j4uZGePbgHk3C75lZittTzw7M84f6CkZcL1i7lEwqiVrksEIf7aj1C_O/exec";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbzmylU7Ox7W3R_yVxpHpq4ZROPcbN8SLYdPHxbBkY-6OPVgb0p0OLUqdywakQZjksAQ/exec";
   var CALLBACK = "blogCommentsReceive";
   var frameName = "blog-comment-submit-frame";
   var callbacks = {};
