@@ -72,50 +72,14 @@
   <link rel="stylesheet" href="css/tailwind.css" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/ui-plus.css" />
-  <style>
-
-  /* Compact homepage content flow: recent writing first, then a few selected projects. */
-  #home.home-compact { min-height:0; padding-top:40px; padding-bottom:26px; }
-  #projects[data-home-limit="3"] .grid > :nth-child(n+4) { display:none; }
-  .home-section-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:16px; }
-  .home-section-heading h2 { margin:0; }
-  .home-section-kicker { color:#FF9A6B; font-size:11px; font-weight:700; letter-spacing:.08em; margin-bottom:4px; }
-  .home-more-link { display:inline-flex; align-items:center; gap:7px; color:#FF9A6B; font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; }
-  .home-more-link:hover { color:#FFC19E; }
-  .home-preview-card { display:flex; flex-direction:column; min-height:148px; padding:18px; border:1px solid #303744; border-right:3px solid #FF6A3D; border-radius:13px; background:#202630; color:#E5E7EB; text-decoration:none; transition:transform .18s ease,border-color .18s ease,background .18s ease; }
-  .home-preview-card:hover { transform:translateY(-2px); border-color:#704735; background:#252D38; }
-  .home-preview-date { color:#FF9A6B; font-size:11px; margin-bottom:7px; }
-  .home-preview-card h3 { font-size:15px; line-height:1.8; margin:0 0 6px; }
-  .home-preview-card p { color:#AEB8C5; font-size:12.5px; line-height:1.9; margin:0; display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden; }
-  .home-preview-empty { color:#AEB8C5; padding:16px; border-radius:12px; background:#202630; font-size:13px; }
-  .home-project-more { display:flex; justify-content:center; margin-top:18px; }
-  @media (max-width:768px) {
-    #home.home-compact { padding:18px 18px 22px !important; gap:7px; }
-    #home.home-compact .hr-visual { min-height:176px; }
-    #home.home-compact .hr-ring { width:156px; }
-    #home.home-compact .hr-portrait { width:128px; }
-    #home.home-compact .hr-project-card { top:9px; }
-    #home.home-compact .hr-stack-card { bottom:5px; }
-    #home-blog { padding-top:22px; padding-bottom:22px; }
-    #home-blog .home-section-heading { align-items:flex-start; }
-    #home-blog-list { grid-template-columns:1fr; }
-    #projects .grid > :nth-child(n+3) { display:none; }
-    #projects .home-section-heading { align-items:flex-start; }
-  }
-  @media (max-width:390px) {
-    #home.home-compact .hr-visual { min-height:150px; }
-    #home.home-compact .hr-ring { width:138px; }
-    #home.home-compact .hr-portrait { width:112px; }
-    .home-preview-card { min-height:0; padding:14px; }
-  }
-  </style>
+  <link rel="stylesheet" href="css/home-redesign.css" />
   <script>
     /* جلوگیری از پرش رنگ: تم را قبل از رسم صفحه اعمال می‌کنیم */
     (function(){try{var t=localStorage.getItem("site_theme");document.documentElement.setAttribute("data-theme",(t==="light"||t==="dark")?t:"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();
   </script>
 </head>
 
-<body class="bg-[#181C23] text-white min-h-screen" dir="ltr"><a href="https://abolfazl-yousefi.is-a.dev/cdn-cgi/content?id=NoNRuI8nPv.MLC0HcwvnAK1Qts8QVo2kJVJzSwy3V1I-1797417457.915449-1.2.1.1-LwlYgZZtb40aPQWHF8OZCV14Ng4DwFd2aYwOZFWjnfT.OFeVgo.ReurBBDPSYU9h" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+<body class="home-page bg-[#181C23] text-white min-h-screen" dir="ltr">
   <header class="flex justify-between items-center px-8 py-6 border-b border-[#23262F]">
     <div class="flex items-center gap-4">
       <div class="text-lg font-bold site-name">Abolfazl Yousefi</div>
@@ -162,12 +126,11 @@
   <section id="home" class="home-redesign home-compact" aria-labelledby="hero-title">
     <div class="hr-copy">
       <div class="hr-eyebrow"><span class="hr-dot" aria-hidden="true"></span> Backend Intern · Python</div>
-      <p class="hr-hello">Brief Introduction<span aria-hidden="true">.</span></p>
+      <h1 id="hero-title" class="hr-title">Abolfazl <span>Yousefi</span></h1>
       <h2 class="hr-typing-line" aria-label="Short introduction">
         <span class="typing-effect" data-texts='["I am Abolfazl", "Python backend developer", "MySQL & REST API enthusiast", "Learning databases and testing"]'>I am Abolfazl</span>
         <span class="typing-cursor" aria-hidden="true">|</span>
       </h2>
-      <h1 id="hero-title" class="hr-title">Abolfazl <span>Yousefi</span></h1>
       <p class="hr-role" data-site-text="headline_en" lang="en" dir="ltr">Python Backend Developer</p>
       <p class="hr-location" data-site-text="home_location_en">Mashhad, Iran · Open to opportunities</p>
       <p class="hr-description" data-site-text="about_text_en">I am a backend intern focused on Python. Right now I am learning how to build APIs, work with databases and write clean code, and I keep sharpening my skills with small projects. My goal is to join a professional team step by step and work on real products.</p>
@@ -223,15 +186,15 @@
       <a class="home-more-link" href="en-projects.html">All projects <span aria-hidden="true">→</span></a>
     </div>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      
+
       <div class="bg-[#23262F] p-6 rounded-lg hover:bg-[#2A2E38] transition">
         <div class="w-12 h-12 bg-[#FF6A3D] rounded-lg mb-4 flex items-center justify-center">
-          
+
 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6 text-white" aria-hidden="true">
-  
+
   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 4h7l3 3v11a2 2 0 01-2 2H8a2 2 0 01-2-2V6a2 2 0 012-2z" />
   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9h6M9 12h6M9 15h4" />
-  
+
 </svg>
 
         </div>
@@ -240,20 +203,20 @@
         <div class="flex flex-wrap" style="gap:8px">
           <span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">HTML</span><span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">CSS</span><span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">JavaScript</span>
         </div>
-        
+
         <div style="margin-top: 10px;">
           <a href="https://github.com/abolfazlyousefi5/CV" target="_blank" rel="noopener noreferrer" style="color: chocolate;">View project</a>
         </div>
-        
+
       </div>
-      
+
       <div class="bg-[#23262F] p-6 rounded-lg hover:bg-[#2A2E38] transition">
         <div class="w-12 h-12 bg-[#FF6A3D] rounded-lg mb-4 flex items-center justify-center">
-          
+
 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6 text-white" aria-hidden="true">
-  
+
   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M4 10l8-6 8 6M5 10v10m4-10v10m4-10v10m4-10v10M3 20h18" />
-  
+
 </svg>
 
         </div>
@@ -262,22 +225,22 @@
         <div class="flex flex-wrap" style="gap:8px">
           <span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">Python</span><span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">MySQL</span>
         </div>
-        
+
         <div style="margin-top: 10px;">
           <a href="https://github.com/abolfazlyousefi5/Bank-App" target="_blank" rel="noopener noreferrer" style="color: chocolate;">View project</a>
         </div>
-        
+
       </div>
-      
+
       <div class="bg-[#23262F] p-6 rounded-lg hover:bg-[#2A2E38] transition">
         <div class="w-12 h-12 bg-[#FF6A3D] rounded-lg mb-4 flex items-center justify-center">
-          
+
 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6 text-white" aria-hidden="true">
-  
+
   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10V7a4 4 0 118 0v3" />
   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 10h12v8a2 2 0 01-2 2H8a2 2 0 01-2-2v-8z" />
   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14a1 1 0 100-2 1 1 0 000 2zm0 0v3" />
-  
+
 </svg>
 
         </div>
@@ -286,106 +249,34 @@
         <div class="flex flex-wrap" style="gap:8px">
           <span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">Python</span>
         </div>
-        
+
         <div style="margin-top: 10px;">
           <a href="https://github.com/abolfazlyousefi5/password-generator" target="_blank" rel="noopener noreferrer" style="color: chocolate;">View project</a>
         </div>
-        
-      </div>
-      
-      
-      </div>
-    <div class="home-project-more"><a class="home-more-link" href="en-projects.html">Browse every project <span aria-hidden="true">→</span></a></div>
-  
-  </section>
 
-  
+      </div>
 
-  <!-- Skill Progress Bars -->
-  <div class="mb-8 space-y-4 skills-wrapper">
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">HTML</span>
-        <span class="text-[#FF6A3D] font-semibold">70%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 70%;"></div>
-      </div>
-    </div>
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">CSS</span>
-        <span class="text-[#FF6A3D] font-semibold">25%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 25%;"></div>
-      </div>
-    </div>
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">Python</span>
-        <span class="text-[#FF6A3D] font-semibold">35%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 35%;"></div>
-      </div>
-    </div>
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">MySQL</span>
-        <span class="text-[#FF6A3D] font-semibold">20%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 20%;"></div>
-      </div>
-    </div>
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">Git</span>
-        <span class="text-[#FF6A3D] font-semibold">25%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 25%;"></div>
-      </div>
-    </div>
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">GitHub</span>
-        <span class="text-[#FF6A3D] font-semibold">70%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 70%;"></div>
-      </div>
-    </div>
-    
-  </div>
 
-  
-
-<section id="about" class="max-w-6xl mx-auto px-8 py-12 grid md:grid-cols-2 gap-12">
-    <div class="text-right md:col-span-2">
-      <h2 class="text-2xl font-bold mb-4" style="margin-bottom: 7px;">About Me </h2>
-      <p class="text-[#7B7F86] mb-8" data-site-text="about_text_en" style="margin-bottom: 5px;">I am a backend intern focused on Python. Right now I am learning how to build APIs, work with databases and write clean code, and I keep sharpening my skills with small projects. My goal is to join a professional team step by step and work on real products.</p>
-      <div class="flex space-x-12">
-        <div>
-          <div class="text-2xl font-bold" data-site-stat="projects">5<span class="text-[#FF6A3D]">+</span></div>
-          <div class="text-[#7B7F86] text-sm">Completed projects</div>
-        </div>
-        <div>
-          <div class="text-2xl font-bold" data-site-stat="months">6<span class="text-[#FF6A3D]">+</span></div>
-          <div class="text-[#7B7F86] text-sm">Months of experience</div>
-        </div>
       </div>
+</section>
+
+
+
+<section id="about" class="home-about" aria-labelledby="about-title">
+    <div class="home-about-copy">
+      <div class="home-section-kicker">A LITTLE ABOUT ME</div>
+      <h2 id="about-title">Building a strong backend foundation</h2>
+      <p data-site-text="about_text_en">I am a Python backend developer in training, learning by building and improving practical projects.</p>
+      <a class="home-more-link" href="en-about.html">More about my journey <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="home-about-facts" aria-label="Experience summary">
+      <div><strong data-site-stat="projects">6+</strong><span>projects built</span></div>
+      <div><strong data-site-stat="months">6+</strong><span>months learning</span></div>
+      <div><strong>Python</strong><span>backend focus</span></div>
     </div>
   </section>
 
-  
+
 
 <section id="contact" class="max-w-6xl mx-auto px-8 py-12 text-right">
     <h2 class="text-2xl font-bold mb-8 text-center">Contact me</h2>
@@ -434,9 +325,9 @@
         <h3 class="text-xl font-bold mb-2" data-site-text="contact_form_title_en">Send me a message</h3>
         <p class="contact-hint" data-site-text="contact_form_intro_en">If you have a question about collaboration, projects or job opportunities, I would be glad to read your message.</p>
       </div>
-      
-        
-      
+
+
+
       <p id="contact-status" class="form-flash hidden" role="status"></p>
       <!-- csrf: not needed in the static version (the API works without cookies) -->
       <div class="hp-field" aria-hidden="true">
@@ -447,7 +338,7 @@
         <input name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g. Alex Morgan" class="field">
         <span class="field-error" data-error-for="name"></span>
       </label>
-      
+
       <label class="block mb-4">
         <span class="block text-sm text-[#E5E7EB] mb-1">Email address</span>
         <input name="email" type="email" required maxlength="120" autocomplete="email" dir="ltr" placeholder="you@example.com" class="field" style="text-align:left;">
@@ -475,7 +366,7 @@
     <div class="max-w-6xl mx-auto px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
       <p class="text-sm text-[#7B7F86]" data-site-text="footer_follow_en">Follow me on social media</p>
       <div class="flex gap-4">
-        
+
         <a href="https://instagram.com/py_.y5" target="_blank" rel="noopener noreferrer"
           class="w-10 h-10 rounded-full bg-[#23262F] flex items-center justify-center hover:bg-[#FF6A3D] transition" aria-label="Instagram">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 text-white">
@@ -484,16 +375,16 @@
             <circle cx="17" cy="7" r="1" fill="currentColor" />
           </svg>
         </a>
-        
-        
+
+
         <a href="https://t.me/abolfazl_yousefi02" target="_blank" rel="noopener noreferrer"
           class="w-10 h-10 rounded-full bg-[#23262F] flex items-center justify-center hover:bg-[#FF6A3D] transition" aria-label="Telegram">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 text-white">
             <path d="M21 4L3 11l5 2 2 6 3-4 4 3 4-14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
           </svg>
         </a>
-        
-        
+
+
         <a href="https://www.linkedin.com/in/abolfazl-yousefi-249a7b217/" target="_blank" rel="noopener noreferrer"
           class="w-10 h-10 rounded-full bg-[#23262F] flex items-center justify-center hover:bg-[#FF6A3D] transition" aria-label="LinkedIn">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 text-white">
@@ -502,8 +393,8 @@
             <path d="M10 10h3v2.5h.1A3.3 3.3 0 0116 9c3 0 4 1.9 4 4.5V20h-4v-5.1c0-1.2-.1-2.9-1.8-2.9-1.8 0-2.2 1.3-2.2 2.8V20h-4V10z" fill="currentColor" />
           </svg>
         </a>
-        
-        
+
+
         <a href="https://github.com/abolfazlyousefi5" target="_blank" rel="noopener noreferrer"
           class="w-10 h-10 rounded-full bg-[#23262F] flex items-center justify-center hover:bg-[#FF6A3D] transition" aria-label="GitHub">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 text-white">
@@ -512,7 +403,7 @@
               fill="currentColor" />
           </svg>
         </a>
-        
+
       </div>
     </div>
 
@@ -533,7 +424,7 @@
           <a href="en-index.html#contact" class="hover:text-[#FF6A3D] transition-colors">Contact</a>
           <a href="index.html" class="hover:text-[#FF6A3D] transition-colors" hreflang="fa" lang="fa">فارسی</a>
         </nav>
-        
+
         <p class="text-xs text-[#5C6470] flex items-center gap-2 flex-wrap justify-center">
           <span>Designed & developed by me</span>
           <span class="text-[#FF6A3D]">•</span>
@@ -548,7 +439,7 @@
   <script src="js/home-preview.js" defer></script>
   <script src="js/contact-form.js"></script>
   <script src="js/ui-plus.js"></script>
-  <script src="js/particle-background.js" defer></script> 
+  <script src="js/particle-background.js" defer></script>
 
   <!-- استک دکمه‌های شناور: واتساپ + بازگشت به بالا -->
   <div id="float-stack">
@@ -560,6 +451,6 @@
       <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg>
     </a>
   </div>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad0dc7ffd76901',t:'MTc5NzQxNzQ1Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad0dc7ffd76901',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad116b8e432dc3',t:'MTc5NzQxNzYwNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad116b8e432dc3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad0dc7ffd76901',t:'MTc5NzQxNzQ1Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad0dc7ffd76901',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad1f6a2d900e55',t:'MTc5NzQxODE4MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad1f6a2d900e55',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 
 </html>
