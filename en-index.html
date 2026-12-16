@@ -72,13 +72,50 @@
   <link rel="stylesheet" href="css/tailwind.css" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/ui-plus.css" />
+  <style>
+
+  /* Compact homepage content flow: recent writing first, then a few selected projects. */
+  #home.home-compact { min-height:0; padding-top:40px; padding-bottom:26px; }
+  #projects[data-home-limit="3"] .grid > :nth-child(n+4) { display:none; }
+  .home-section-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:16px; }
+  .home-section-heading h2 { margin:0; }
+  .home-section-kicker { color:#FF9A6B; font-size:11px; font-weight:700; letter-spacing:.08em; margin-bottom:4px; }
+  .home-more-link { display:inline-flex; align-items:center; gap:7px; color:#FF9A6B; font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; }
+  .home-more-link:hover { color:#FFC19E; }
+  .home-preview-card { display:flex; flex-direction:column; min-height:148px; padding:18px; border:1px solid #303744; border-right:3px solid #FF6A3D; border-radius:13px; background:#202630; color:#E5E7EB; text-decoration:none; transition:transform .18s ease,border-color .18s ease,background .18s ease; }
+  .home-preview-card:hover { transform:translateY(-2px); border-color:#704735; background:#252D38; }
+  .home-preview-date { color:#FF9A6B; font-size:11px; margin-bottom:7px; }
+  .home-preview-card h3 { font-size:15px; line-height:1.8; margin:0 0 6px; }
+  .home-preview-card p { color:#AEB8C5; font-size:12.5px; line-height:1.9; margin:0; display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden; }
+  .home-preview-empty { color:#AEB8C5; padding:16px; border-radius:12px; background:#202630; font-size:13px; }
+  .home-project-more { display:flex; justify-content:center; margin-top:18px; }
+  @media (max-width:768px) {
+    #home.home-compact { padding:18px 18px 22px !important; gap:7px; }
+    #home.home-compact .hr-visual { min-height:176px; }
+    #home.home-compact .hr-ring { width:156px; }
+    #home.home-compact .hr-portrait { width:128px; }
+    #home.home-compact .hr-project-card { top:9px; }
+    #home.home-compact .hr-stack-card { bottom:5px; }
+    #home-blog { padding-top:22px; padding-bottom:22px; }
+    #home-blog .home-section-heading { align-items:flex-start; }
+    #home-blog-list { grid-template-columns:1fr; }
+    #projects .grid > :nth-child(n+3) { display:none; }
+    #projects .home-section-heading { align-items:flex-start; }
+  }
+  @media (max-width:390px) {
+    #home.home-compact .hr-visual { min-height:150px; }
+    #home.home-compact .hr-ring { width:138px; }
+    #home.home-compact .hr-portrait { width:112px; }
+    .home-preview-card { min-height:0; padding:14px; }
+  }
+  </style>
   <script>
     /* جلوگیری از پرش رنگ: تم را قبل از رسم صفحه اعمال می‌کنیم */
     (function(){try{var t=localStorage.getItem("site_theme");document.documentElement.setAttribute("data-theme",(t==="light"||t==="dark")?t:"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();
   </script>
 </head>
 
-<body class="bg-[#181C23] text-white min-h-screen" dir="ltr">
+<body class="bg-[#181C23] text-white min-h-screen" dir="ltr"><a href="https://abolfazl-yousefi.is-a.dev/cdn-cgi/content?id=NoNRuI8nPv.MLC0HcwvnAK1Qts8QVo2kJVJzSwy3V1I-1797417457.915449-1.2.1.1-LwlYgZZtb40aPQWHF8OZCV14Ng4DwFd2aYwOZFWjnfT.OFeVgo.ReurBBDPSYU9h" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
   <header class="flex justify-between items-center px-8 py-6 border-b border-[#23262F]">
     <div class="flex items-center gap-4">
       <div class="text-lg font-bold site-name">Abolfazl Yousefi</div>
@@ -122,7 +159,7 @@
     <a href="index.html" class="block text-[#FF6A3D] hover:text-[#ff8a5c] transition-colors duration-200" hreflang="fa" lang="fa">Persian version →</a>
   </nav>
 
-  <section id="home" class="home-redesign" aria-labelledby="hero-title">
+  <section id="home" class="home-redesign home-compact" aria-labelledby="hero-title">
     <div class="hr-copy">
       <div class="hr-eyebrow"><span class="hr-dot" aria-hidden="true"></span> Backend Intern · Python</div>
       <p class="hr-hello">Brief Introduction<span aria-hidden="true">.</span></p>
@@ -135,8 +172,8 @@
       <p class="hr-location" data-site-text="home_location_en">Mashhad, Iran · Open to opportunities</p>
       <p class="hr-description" data-site-text="about_text_en">I am a backend intern focused on Python. Right now I am learning how to build APIs, work with databases and write clean code, and I keep sharpening my skills with small projects. My goal is to join a professional team step by step and work on real products.</p>
       <div class="hr-actions">
-        <a class="hr-button hr-primary" href="#projects">View my projects <span aria-hidden="true">→</span></a>
-        <a class="hr-button hr-secondary" href="#contact">Get in touch</a>
+        <a class="hr-button hr-primary" href="#home-blog">Latest writing <span aria-hidden="true">→</span></a>
+        <a class="hr-button hr-secondary" href="#projects">Selected projects</a>
       </div>
       <div class="hr-resume-links">
         <a href="en-resume.html" target="_blank" rel="noopener">View résumé</a>
@@ -163,90 +200,28 @@
     </div>
   </section>
 
-  <!-- Skill Progress Bars -->
-  <div class="mb-8 space-y-4 skills-wrapper">
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">HTML</span>
-        <span class="text-[#FF6A3D] font-semibold">70%</span>
+  <section id="home-blog" class="max-w-6xl mx-auto px-8 py-8 text-right" aria-labelledby="home-blog-title">
+    <div class="home-section-heading">
+      <div>
+        <div class="home-section-kicker">FROM THE BLOG</div>
+        <h2 id="home-blog-title" class="text-2xl font-bold">Latest writing</h2>
       </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 70%;"></div>
-      </div>
+      <a class="home-more-link" href="en-blog.html">All posts <span aria-hidden="true">→</span></a>
     </div>
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">CSS</span>
-        <span class="text-[#FF6A3D] font-semibold">25%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 25%;"></div>
-      </div>
-    </div>
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">Python</span>
-        <span class="text-[#FF6A3D] font-semibold">35%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 35%;"></div>
-      </div>
-    </div>
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">MySQL</span>
-        <span class="text-[#FF6A3D] font-semibold">20%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 20%;"></div>
-      </div>
-    </div>
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">Git</span>
-        <span class="text-[#FF6A3D] font-semibold">25%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 25%;"></div>
-      </div>
-    </div>
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">GitHub</span>
-        <span class="text-[#FF6A3D] font-semibold">70%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 70%;"></div>
-      </div>
-    </div>
-    
-  </div>
-
-  <section id="about" class="max-w-6xl mx-auto px-8 py-12 grid md:grid-cols-2 gap-12">
-    <div class="text-right md:col-span-2">
-      <h2 class="text-2xl font-bold mb-4" style="margin-bottom: 7px;">About Me </h2>
-      <p class="text-[#7B7F86] mb-8" data-site-text="about_text_en" style="margin-bottom: 5px;">I am a backend intern focused on Python. Right now I am learning how to build APIs, work with databases and write clean code, and I keep sharpening my skills with small projects. My goal is to join a professional team step by step and work on real products.</p>
-      <div class="flex space-x-12">
-        <div>
-          <div class="text-2xl font-bold" data-site-stat="projects">5<span class="text-[#FF6A3D]">+</span></div>
-          <div class="text-[#7B7F86] text-sm">Completed projects</div>
-        </div>
-        <div>
-          <div class="text-2xl font-bold" data-site-stat="months">6<span class="text-[#FF6A3D]">+</span></div>
-          <div class="text-[#7B7F86] text-sm">Months of experience</div>
-        </div>
-      </div>
+    <div id="home-blog-list" class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-live="polite">
+      <p class="home-preview-empty">Loading recent posts…</p>
     </div>
   </section>
 
-  <section id="projects" class="max-w-6xl mx-auto px-8 py-12 text-right">
-    <h2 class="text-2xl font-bold mb-8" style="text-align: center;margin-bottom: 8px;">Projects</h2>
+
+<section id="projects" data-home-limit="3" class="max-w-6xl mx-auto px-8 py-8 text-right">
+    <div class="home-section-heading">
+      <div>
+        <div class="home-section-kicker">SELECTED WORK</div>
+        <h2 class="text-2xl font-bold">Selected projects</h2>
+      </div>
+      <a class="home-more-link" href="en-projects.html">All projects <span aria-hidden="true">→</span></a>
+    </div>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       
       <div class="bg-[#23262F] p-6 rounded-lg hover:bg-[#2A2E38] transition">
@@ -318,82 +293,101 @@
         
       </div>
       
-      <div class="bg-[#23262F] p-6 rounded-lg hover:bg-[#2A2E38] transition">
-        <div class="w-12 h-12 bg-[#FF6A3D] rounded-lg mb-4 flex items-center justify-center">
-          
-<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6 text-white" aria-hidden="true">
-  
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 3h4" />
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8a7 7 0 100 14 7 7 0 000-14z" />
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 12v4m0-4h3" />
-  
-</svg>
-
-        </div>
-        <h3 class="text-lg font-bold mb-2">Countdown Timer</h3>
-        <p class="text-[#7B7F86] text-sm mb-4">A simple Python countdown timer.</p>
-        <div class="flex flex-wrap" style="gap:8px">
-          <span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">Python</span>
-        </div>
-        
-        <div style="margin-top: 10px;">
-          <a href="https://github.com/abolfazlyousefi5/python-timer" target="_blank" rel="noopener noreferrer" style="color: chocolate;">View project</a>
-        </div>
-        
-      </div>
       
-      <div class="bg-[#23262F] p-6 rounded-lg hover:bg-[#2A2E38] transition">
-        <div class="w-12 h-12 bg-[#FF6A3D] rounded-lg mb-4 flex items-center justify-center">
-          
-<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6 text-white" aria-hidden="true">
-  
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11h10v7a2 2 0 01-2 2H9a2 2 0 01-2-2v-7z" />
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 11V8a3 3 0 016 0v3" />
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 6h3M7 6l2-2M7 6l2 2" />
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 6h-3M17 6l-2-2M17 6l-2 2" />
-  
-</svg>
-
-        </div>
-        <h3 class="text-lg font-bold mb-2">Encrypt / Decrypt Tool</h3>
-        <p class="text-[#7B7F86] text-sm mb-4">A command-line tool for encrypting and decrypting text and files using simple algorithms.</p>
-        <div class="flex flex-wrap" style="gap:8px">
-          <span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">Python</span>
-        </div>
-        
-        <div style="margin-top: 10px;">
-          <a href="https://github.com/abolfazlyousefi5/mini-encrypt-decrypt" target="_blank" rel="noopener noreferrer" style="color: chocolate;">View project</a>
-        </div>
-        
       </div>
-      
-      <div class="bg-[#23262F] p-6 rounded-lg hover:bg-[#2A2E38] transition">
-        <div class="w-12 h-12 bg-[#FF6A3D] rounded-lg mb-4 flex items-center justify-center">
-          
-<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6 text-white" aria-hidden="true">
+    <div class="home-project-more"><a class="home-more-link" href="en-projects.html">Browse every project <span aria-hidden="true">→</span></a></div>
   
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7a2 2 0 012-2h4a2 2 0 012 2v10a2 2 0 01-2 2h-4a2 2 0 01-2-2V7z" />
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 10h4M10 13h4M10 16h2" />
-  
-</svg>
+  </section>
 
-        </div>
-        <h3 class="text-lg font-bold mb-2">Rock, Paper, Scissors Game</h3>
-        <p class="text-[#7B7F86] text-sm mb-4">Classic Rock, Paper, Scissors game in Python — random computer choice, input validation, winner detection and an exit command.</p>
-        <div class="flex flex-wrap" style="gap:8px">
-          <span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">Python</span>
-        </div>
-        
-        <div style="margin-top: 10px;">
-          <a href="https://github.com/abolfazlyousefi5/rock-paper-scissors-game" target="_blank" rel="noopener noreferrer" style="color: chocolate;">View project</a>
-        </div>
-        
+  
+
+  <!-- Skill Progress Bars -->
+  <div class="mb-8 space-y-4 skills-wrapper">
+    
+    <div>
+      <div class="flex items-center justify-between mb-1 text-sm">
+        <span class="text-[#E5E7EB]">HTML</span>
+        <span class="text-[#FF6A3D] font-semibold">70%</span>
       </div>
-      
+      <div class="w-full bg-[#23262F] rounded-full h-2">
+        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 70%;"></div>
+      </div>
+    </div>
+    
+    <div>
+      <div class="flex items-center justify-between mb-1 text-sm">
+        <span class="text-[#E5E7EB]">CSS</span>
+        <span class="text-[#FF6A3D] font-semibold">25%</span>
+      </div>
+      <div class="w-full bg-[#23262F] rounded-full h-2">
+        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 25%;"></div>
+      </div>
+    </div>
+    
+    <div>
+      <div class="flex items-center justify-between mb-1 text-sm">
+        <span class="text-[#E5E7EB]">Python</span>
+        <span class="text-[#FF6A3D] font-semibold">35%</span>
+      </div>
+      <div class="w-full bg-[#23262F] rounded-full h-2">
+        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 35%;"></div>
+      </div>
+    </div>
+    
+    <div>
+      <div class="flex items-center justify-between mb-1 text-sm">
+        <span class="text-[#E5E7EB]">MySQL</span>
+        <span class="text-[#FF6A3D] font-semibold">20%</span>
+      </div>
+      <div class="w-full bg-[#23262F] rounded-full h-2">
+        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 20%;"></div>
+      </div>
+    </div>
+    
+    <div>
+      <div class="flex items-center justify-between mb-1 text-sm">
+        <span class="text-[#E5E7EB]">Git</span>
+        <span class="text-[#FF6A3D] font-semibold">25%</span>
+      </div>
+      <div class="w-full bg-[#23262F] rounded-full h-2">
+        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 25%;"></div>
+      </div>
+    </div>
+    
+    <div>
+      <div class="flex items-center justify-between mb-1 text-sm">
+        <span class="text-[#E5E7EB]">GitHub</span>
+        <span class="text-[#FF6A3D] font-semibold">70%</span>
+      </div>
+      <div class="w-full bg-[#23262F] rounded-full h-2">
+        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 70%;"></div>
+      </div>
+    </div>
+    
+  </div>
+
+  
+
+<section id="about" class="max-w-6xl mx-auto px-8 py-12 grid md:grid-cols-2 gap-12">
+    <div class="text-right md:col-span-2">
+      <h2 class="text-2xl font-bold mb-4" style="margin-bottom: 7px;">About Me </h2>
+      <p class="text-[#7B7F86] mb-8" data-site-text="about_text_en" style="margin-bottom: 5px;">I am a backend intern focused on Python. Right now I am learning how to build APIs, work with databases and write clean code, and I keep sharpening my skills with small projects. My goal is to join a professional team step by step and work on real products.</p>
+      <div class="flex space-x-12">
+        <div>
+          <div class="text-2xl font-bold" data-site-stat="projects">5<span class="text-[#FF6A3D]">+</span></div>
+          <div class="text-[#7B7F86] text-sm">Completed projects</div>
+        </div>
+        <div>
+          <div class="text-2xl font-bold" data-site-stat="months">6<span class="text-[#FF6A3D]">+</span></div>
+          <div class="text-[#7B7F86] text-sm">Months of experience</div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="contact" class="max-w-6xl mx-auto px-8 py-12 text-right">
+  
+
+<section id="contact" class="max-w-6xl mx-auto px-8 py-12 text-right">
     <h2 class="text-2xl font-bold mb-8 text-center">Contact me</h2>
     <div class="grid md:grid-cols-3 gap-8 text-center">
       <!-- Email -->
@@ -405,7 +399,7 @@
           </svg>
         </div>
         <div class="font-semibold mb-2">Email</div>
-        <a href="mailto:abolfazl.yousefi.dev@gmail.com" class="text-[#7B7F86] hover:text-white transition">abolfazl.yousefi.dev@gmail.com</a>
+        <a href="/cdn-cgi/l/email-protection#e283808d8e8483988ecc9b8d979187848bcc868794a2858f838b8ecc818d8f" class="text-[#7B7F86] hover:text-white transition"><span class="__cf_email__" data-cfemail="96f7f4f9faf0f7ecfab8eff9e3e5f3f0ffb8f2f3e0d6f1fbf7fffab8f5f9fb">[email&#160;protected]</span></a>
       </div>
       <!-- WhatsApp -->
       <div class="bg-[#23262F] p-6 rounded-lg hover:bg-[#2A2E38] transition">
@@ -549,8 +543,9 @@
     </div>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/script.js"></script>
   <script src="js/site-sync.js"></script>
+  <script src="js/home-preview.js" defer></script>
   <script src="js/contact-form.js"></script>
   <script src="js/ui-plus.js"></script>
   <script src="js/particle-background.js" defer></script> 
@@ -565,6 +560,6 @@
       <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg>
     </a>
   </div>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad0dc7ffd76901',t:'MTc5NzQxNzQ1Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad0dc7ffd76901',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad116b8e432dc3',t:'MTc5NzQxNzYwNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad116b8e432dc3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 
 </html>
