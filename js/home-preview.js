@@ -19,6 +19,11 @@
     } catch (e) { return String(value); }
   }
 
+  function localDateKey() {
+    var now = new Date();
+    return String(now.getFullYear()) + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  }
+
   function showEmpty(message) {
     container.replaceChildren();
     var note = document.createElement("p");
@@ -37,8 +42,11 @@
       posts.sort(function (a, b) {
         return String(b.date || "").localeCompare(String(a.date || ""));
       });
+      var today = localDateKey();
       posts = posts.filter(function (post) {
-        return post && /^[a-z0-9][a-z0-9-]{0,79}$/i.test(String(post.slug || ""));
+        if (!post || !/^[a-z0-9][a-z0-9-]{0,79}$/i.test(String(post.slug || ""))) return false;
+        // Scheduled posts should not appear as recent until their publication date.
+        return !post.date || String(post.date) <= today;
       }).slice(0, 2);
 
       if (!posts.length) { showEmpty(emptyMessage); return; }
