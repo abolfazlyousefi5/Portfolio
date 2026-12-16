@@ -172,7 +172,7 @@
         <div class="home-section-kicker">از وبلاگ</div>
         <h2 id="home-blog-title" class="text-2xl font-bold">نوشته‌های تازه</h2>
       </div>
-      
+
     </div>
     <div id="home-blog-list" class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-live="polite">
       <p class="home-preview-empty">در حال بارگذاری نوشته‌ها…</p>
@@ -187,7 +187,7 @@
         <div class="home-section-kicker">چند نمونه از کارها</div>
         <h2 class="text-2xl font-bold">پروژه‌های منتخب</h2>
       </div>
-      
+
     </div>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
@@ -277,9 +277,13 @@
 
 
 
-<section id="contact" class="max-w-6xl mx-auto px-8 py-12 text-right">
-    <h2 class="text-2xl font-bold mb-8 text-center">تماس با من</h2>
-    <div class="grid md:grid-cols-3 gap-8 text-center">
+<section id="contact" class="home-contact max-w-6xl mx-auto px-8 py-12 text-right">
+    <div class="home-contact-intro">
+      <span class="home-contact-kicker">در تماس باشیم</span>
+      <h2>تماس با من</h2>
+      <p>برای همکاری یا پرسش، از فرم یا یکی از راه‌های ارتباطی زیر استفاده کن.</p>
+    </div>
+    <div class="home-contact-channels grid md:grid-cols-3 gap-8 text-center">
       <!-- Email -->
       <div class="bg-[#23262F] p-6 rounded-lg hover:bg-[#2A2E38] transition">
         <div class="w-12 h-12 bg-[#FF6A3D] rounded-lg mb-4 flex items-center justify-center mx-auto">
@@ -318,9 +322,9 @@
 
     <!-- فرم تماس -->
     <form id="contact-form" method="post" action="#" novalidate
-      class="bg-[#23262F] p-6 rounded-lg mt-8 max-w-2xl mx-auto text-right">
+      class="home-contact-form bg-[#23262F] p-6 rounded-lg mt-8 max-w-2xl mx-auto text-right">
       <div class="contact-heading">
-        <span class="contact-kicker">LET’S TALK</span>
+        <span class="contact-kicker">ارسال پیام</span>
         <h3 class="text-xl font-bold mb-2" data-site-text="contact_form_title">یک پیام برایم بفرست</h3>
         <p class="contact-hint" data-site-text="contact_form_intro">اگر درباره همکاری، پروژه‌ها یا فرصت‌های کاری سؤالی داری، خوشحال می‌شوم پیام تو را بخوانم.</p>
       </div>
@@ -361,8 +365,8 @@
     </form>
   </section>
 
-  <footer class="border-t border-[#23262F] mt-8">
-    <div class="max-w-6xl mx-auto px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+  <footer class="home-footer border-t border-[#23262F] mt-8">
+    <div class="home-footer-social-row max-w-6xl mx-auto px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
       <p class="text-sm text-[#7B7F86]" data-site-text="footer_follow">من را در شبکه‌های اجتماعی دنبال کنید</p>
       <div class="flex gap-4">
 
@@ -408,7 +412,7 @@
 
     <!-- کپی‌رایت -->
     <div class="border-t border-[#23262F]">
-      <div class="max-w-6xl mx-auto px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-right">
+      <div class="home-footer-bottom max-w-6xl mx-auto px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-right">
         <p class="text-sm text-[#7B7F86]">
           © <span id="copyright-year">۱۴۰۴</span> —
           <span class="text-[#E5E7EB] font-semibold">ابوالفضل یوسفی</span>
@@ -449,6 +453,6 @@
       <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg>
     </a>
   </div>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad0dc56ef08b85',t:'MTc5NzQxNzQ1Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad0dc56ef08b85',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad719a7b52ed23',t:'MTc5NzQyMTU0Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad719a7b52ed23',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad0dc56ef08b85',t:'MTc5NzQxNzQ1Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad0dc56ef08b85',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad79d39d09ee7a',t:'MTc5NzQyMTg4Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad79d39d09ee7a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 
 </html>
