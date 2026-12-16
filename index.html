@@ -22,9 +22,8 @@
 <meta property="og:locale:alternate" content="en_US" />
 <meta property="og:image" content="https://i.imgur.com/bbqYmWH.png" />
 <meta property="og:site_name" content="ابوالفضل یوسفی" />
-<meta name="twitter:title" content="ابوالفضل یوسفی" />
-<meta name="twitter:title" content="Abolfazl Yousefi | Python Backend Developer" />
-<meta name="twitter:description" content="نمونه‌کارها و مسیر یادگیری ابوالفضل یوسفی در بک‌اند پایتون؛ پروژه‌ها، مهارت‌ها و نوشته‌های فنی." /> 
+<meta name="twitter:title" content="ابوالفضل یوسفی | برنامه‌نویس بک‌اند پایتون" />
+<meta name="twitter:description" content="نمونه‌کارها و مسیر یادگیری ابوالفضل یوسفی در بک‌اند پایتون؛ پروژه‌ها، مهارت‌ها و نوشته‌های فنی." />
 <meta name="twitter:image" content="https://i.imgur.com/bbqYmWH.png" />
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -40,7 +39,7 @@
         "@type": "Person",
         "@id": "https://abolfazl-yousefi.is-a.dev/#person",
        "name": "ابوالفضل یوسفی",
-        "alternateName": "Abolfazl Yousefi" 
+        "alternateName": "Abolfazl Yousefi",
         "url": "https://abolfazl-yousefi.is-a.dev/",
         "image": "https://i.imgur.com/bbqYmWH.png",
         "jobTitle": "Python Backend Developer",
@@ -76,50 +75,14 @@
   <link rel="stylesheet" href="css/tailwind.css" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/ui-plus.css" />
-  <style>
-
-  /* Compact homepage content flow: recent writing first, then a few selected projects. */
-  #home.home-compact { min-height:0; padding-top:40px; padding-bottom:26px; }
-  #projects[data-home-limit="3"] .grid > :nth-child(n+4) { display:none; }
-  .home-section-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:16px; }
-  .home-section-heading h2 { margin:0; }
-  .home-section-kicker { color:#FF9A6B; font-size:11px; font-weight:700; letter-spacing:.08em; margin-bottom:4px; }
-  .home-more-link { display:inline-flex; align-items:center; gap:7px; color:#FF9A6B; font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; }
-  .home-more-link:hover { color:#FFC19E; }
-  .home-preview-card { display:flex; flex-direction:column; min-height:148px; padding:18px; border:1px solid #303744; border-right:3px solid #FF6A3D; border-radius:13px; background:#202630; color:#E5E7EB; text-decoration:none; transition:transform .18s ease,border-color .18s ease,background .18s ease; }
-  .home-preview-card:hover { transform:translateY(-2px); border-color:#704735; background:#252D38; }
-  .home-preview-date { color:#FF9A6B; font-size:11px; margin-bottom:7px; }
-  .home-preview-card h3 { font-size:15px; line-height:1.8; margin:0 0 6px; }
-  .home-preview-card p { color:#AEB8C5; font-size:12.5px; line-height:1.9; margin:0; display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden; }
-  .home-preview-empty { color:#AEB8C5; padding:16px; border-radius:12px; background:#202630; font-size:13px; }
-  .home-project-more { display:flex; justify-content:center; margin-top:18px; }
-  @media (max-width:768px) {
-    #home.home-compact { padding:18px 18px 22px !important; gap:7px; }
-    #home.home-compact .hr-visual { min-height:176px; }
-    #home.home-compact .hr-ring { width:156px; }
-    #home.home-compact .hr-portrait { width:128px; }
-    #home.home-compact .hr-project-card { top:9px; }
-    #home.home-compact .hr-stack-card { bottom:5px; }
-    #home-blog { padding-top:22px; padding-bottom:22px; }
-    #home-blog .home-section-heading { align-items:flex-start; }
-    #home-blog-list { grid-template-columns:1fr; }
-    #projects .grid > :nth-child(n+3) { display:none; }
-    #projects .home-section-heading { align-items:flex-start; }
-  }
-  @media (max-width:390px) {
-    #home.home-compact .hr-visual { min-height:150px; }
-    #home.home-compact .hr-ring { width:138px; }
-    #home.home-compact .hr-portrait { width:112px; }
-    .home-preview-card { min-height:0; padding:14px; }
-  }
-  </style>
+  <link rel="stylesheet" href="css/home-redesign.css" />
   <script>
     /* جلوگیری از پرش رنگ: تم را قبل از رسم صفحه اعمال می‌کنیم */
     (function(){try{var t=localStorage.getItem("site_theme");document.documentElement.setAttribute("data-theme",(t==="light"||t==="dark")?t:"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();
   </script>
 </head>
 
-<body class="bg-[#181C23] text-white min-h-screen" dir="rtl"><a href="https://abolfazl-yousefi.is-a.dev/cdn-cgi/content?id=_Xqxu0cg8ncvjy.nKDAOAFdSl5YQXfA.43_GHmBa3cA-1797417457.5112894-1.2.1.1-KAHR6LUyFrxfnxKyCl5eWOLjyVd41ni8gMYlvTY69sEArnwuPHhMqtzkBkEFHhEL" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+<body class="home-page bg-[#181C23] text-white min-h-screen" dir="rtl">
   <header class="flex justify-between items-center px-8 py-6 border-b border-[#23262F]">
     <div class="flex items-center gap-4">
       <div class="text-lg font-bold site-name">ابوالفضل یوسفی</div>
@@ -166,12 +129,11 @@
   <section id="home" class="home-redesign home-compact" aria-labelledby="hero-title">
     <div class="hr-copy">
       <div class="hr-eyebrow"><span class="hr-dot" aria-hidden="true"></span> کارآموز بک‌اند با پایتون</div>
-      <p class="hr-hello">معرفی کوتاه<span aria-hidden="true">.</span></p>
+      <h1 id="hero-title" class="hr-title">ابوالفضل <span>یوسفی</span></h1>
       <h2 class="hr-typing-line" aria-label="معرفی کوتاه">
         <span class="typing-effect" data-texts='["سلام من ابوالفضل هستم", "کارآموز بک‌اند با پایتون", "علاقه‌مند به بک‌اند و دیتابیس", "در مسیر یادگیری و ساختن پروژه‌های واقعی"]'> من ابوالفضل هستم</span>
         <span class="typing-cursor" aria-hidden="true">|</span>
       </h2>
-      <h1 id="hero-title" class="hr-title">ابوالفضل <span>یوسفی</span></h1>
       <p class="hr-role" data-site-text="headline" lang="en" dir="ltr">Python Backend Developer</p>
       <p class="hr-location" data-site-text="home_location">مشهد، ایران</p>
       <p class="hr-description" data-site-text="about_text">من یک کارآموز بک‌اند با تمرکز روی پایتون هستم. این روزها در حال یادگیری ساخت API، کار با دیتابیس و اصول نوشتن کد تمیزم و سعی می‌کنم با پروژه‌های کوچک مهارت‌هام رو تقویت کنم. هدفم اینه که کم‌کم وارد تیم‌های حرفه‌ای بشم و روی پروژه‌های واقعی کار کنم.</p>
@@ -227,163 +189,91 @@
       <a class="home-more-link" href="projects.html">همهٔ پروژه‌ها <span aria-hidden="true">←</span></a>
     </div>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      
+
       <div class="bg-[#23262F] p-6 rounded-lg hover:bg-[#2A2E38] transition">
         <div class="w-12 h-12 bg-[#FF6A3D] rounded-lg mb-4 flex items-center justify-center">
-          
+
 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6 text-white" aria-hidden="true">
-  
+
   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 4h7l3 3v11a2 2 0 01-2 2H8a2 2 0 01-2-2V6a2 2 0 012-2z" />
   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9h6M9 12h6M9 15h4" />
-  
+
 </svg>
 
         </div>
         <h3 class="text-lg font-bold mb-2">پروژه رزومه شخصی</h3>
         <p class="text-[#7B7F86] text-sm mb-4">طراحی و پیاده‌سازی صفحه‌ی رزومه‌ی شخصیِ ریسپانسیو با HTML، CSS و JavaScript، همراه با فرم تماس متصل به Google Apps Script</p>
         <div class="flex flex-wrap" style="gap:8px"><span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">HTML</span><span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">CSS</span><span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">JavaScript</span><span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">Python</span></div>
-        
+
         <div style="margin-top: 10px;">
           <a href="https://github.com/abolfazlyousefi5/CV" target="_blank" rel="noopener noreferrer" style="color: chocolate;">لینک پروژه</a>
         </div>
-        
+
       </div>
-      
+
       <div class="bg-[#23262F] p-6 rounded-lg hover:bg-[#2A2E38] transition">
         <div class="w-12 h-12 bg-[#FF6A3D] rounded-lg mb-4 flex items-center justify-center">
-          
+
 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6 text-white" aria-hidden="true">
-  
+
   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M4 10l8-6 8 6M5 10v10m4-10v10m4-10v10m4-10v10M3 20h18" />
-  
+
 </svg>
 
         </div>
         <h3 class="text-lg font-bold mb-2">پروژه شبیه‌ساز سیستم مدیریت بانک</h3>
         <p class="text-[#7B7F86] text-sm mb-4">پیاده‌سازی بک‌اند شبیه‌ساز سیستم مدیریت بانک با پایتون و MySQL</p>
         <div class="flex flex-wrap" style="gap:8px"><span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">Python</span><span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">MySQL</span></div>
-        
+
         <div style="margin-top: 10px;">
           <a href="https://github.com/abolfazlyousefi5/Bank-App" target="_blank" rel="noopener noreferrer" style="color: chocolate;">لینک پروژه</a>
         </div>
-        
+
       </div>
-      
+
       <div class="bg-[#23262F] p-6 rounded-lg hover:bg-[#2A2E38] transition">
         <div class="w-12 h-12 bg-[#FF6A3D] rounded-lg mb-4 flex items-center justify-center">
-          
+
 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6 text-white" aria-hidden="true">
-  
+
   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10V7a4 4 0 118 0v3" />
   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 10h12v8a2 2 0 01-2 2H8a2 2 0 01-2-2v-8z" />
   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14a1 1 0 100-2 1 1 0 000 2zm0 0v3" />
-  
+
 </svg>
 
         </div>
         <h3 class="text-lg font-bold mb-2">پروژه ساخت پسورد تصادفی و امن</h3>
         <p class="text-[#7B7F86] text-sm mb-4">ابزار تولید پسوردهای تصادفی و امن با تنظیم طول، حروف، اعداد و کاراکترهای ویژه</p>
         <div class="flex flex-wrap" style="gap:8px"><span class="bg-[#FF6A3D] text-white px-2 py-1 rounded text-xs">Python</span></div>
-        
+
         <div style="margin-top: 10px;">
           <a href="https://github.com/abolfazlyousefi5/password-generator" target="_blank" rel="noopener noreferrer" style="color: chocolate;">لینک پروژه</a>
         </div>
-        
-      </div>
-      
-      
-      </div>
-    <div class="home-project-more"><a class="home-more-link" href="projects.html">دیدن همهٔ پروژه‌ها <span aria-hidden="true">←</span></a></div>
-  
-  </section>
 
-  
+      </div>
 
-  <!-- Skill Progress Bars -->
-  <div class="mb-8 space-y-4 skills-wrapper">
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">HTML</span>
-        <span class="text-[#FF6A3D] font-semibold">70%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 70%;"></div>
-      </div>
-    </div>
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">CSS</span>
-        <span class="text-[#FF6A3D] font-semibold">25%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 25%;"></div>
-      </div>
-    </div>
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">Python</span>
-        <span class="text-[#FF6A3D] font-semibold">35%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 35%;"></div>
-      </div>
-    </div>
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">MySQL</span>
-        <span class="text-[#FF6A3D] font-semibold">20%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 20%;"></div>
-      </div>
-    </div>
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">Git</span>
-        <span class="text-[#FF6A3D] font-semibold">25%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 25%;"></div>
-      </div>
-    </div>
-    
-    <div>
-      <div class="flex items-center justify-between mb-1 text-sm">
-        <span class="text-[#E5E7EB]">GitHub</span>
-        <span class="text-[#FF6A3D] font-semibold">70%</span>
-      </div>
-      <div class="w-full bg-[#23262F] rounded-full h-2">
-        <div class="bg-[#FF6A3D] h-2 rounded-full skill-bar-fill" style="width: 70%;"></div>
-      </div>
-    </div>
-    
-  </div>
 
-  
-
-<section id="about" class="max-w-6xl mx-auto px-8 py-12 grid md:grid-cols-2 gap-12">
-    <div class="text-right md:col-span-2">
-      <h2 class="text-2xl font-bold mb-4" style="margin-bottom: 7px;"> درباره من</h2>
-      <p class="text-[#7B7F86] mb-8" data-site-text="about_text" style="margin-bottom: 5px;">من یک کارآموز بک‌اند با تمرکز روی پایتون هستم. این روزها در حال یادگیری ساخت API، کار با دیتابیس و اصول نوشتن کد تمیزم و سعی می‌کنم با پروژه‌های کوچک مهارت‌هام رو تقویت کنم. هدفم اینه که کم‌کم وارد تیم‌های حرفه‌ای بشم و روی پروژه‌های واقعی کار کنم.</p>
-      <div class="flex space-x-12">
-        <div>
-          <div class="text-2xl font-bold" data-site-stat="projects">۵<span class="text-[#FF6A3D]">+</span></div>
-          <div class="text-[#7B7F86] text-sm">پروژه تکمیل‌شده</div>
-        </div>
-        <div>
-          <div class="text-2xl font-bold" data-site-stat="months">۶<span class="text-[#FF6A3D]">+</span></div>
-          <div class="text-[#7B7F86] text-sm">ماه تجربه</div>
-        </div>
       </div>
+</section>
+
+
+
+<section id="about" class="home-about" aria-labelledby="about-title">
+    <div class="home-about-copy">
+      <div class="home-section-kicker">کمی دربارهٔ من</div>
+      <h2 id="about-title">در مسیر ساختن بک‌اندهای بهتر</h2>
+      <p data-site-text="about_text">من یک توسعه‌دهندهٔ بک‌اند پایتون در مسیر یادگیری‌ام؛ با ساخت پروژه‌های کاربردی مهارت‌هایم را تقویت می‌کنم و قدم‌به‌قدم جلو می‌روم.</p>
+      <a class="home-more-link" href="about.html">بیشتر دربارهٔ مسیرم <span aria-hidden="true">←</span></a>
+    </div>
+    <div class="home-about-facts" aria-label="خلاصهٔ تجربه">
+      <div><strong data-site-stat="projects">۶+</strong><span>پروژهٔ ساخته‌شده</span></div>
+      <div><strong data-site-stat="months">۶+</strong><span>ماه یادگیری</span></div>
+      <div><strong>Python</strong><span>تمرکز بک‌اند</span></div>
     </div>
   </section>
 
-  
+
 
 <section id="contact" class="max-w-6xl mx-auto px-8 py-12 text-right">
     <h2 class="text-2xl font-bold mb-8 text-center">تماس با من</h2>
@@ -432,9 +322,9 @@
         <h3 class="text-xl font-bold mb-2" data-site-text="contact_form_title">یک پیام برایم بفرست</h3>
         <p class="contact-hint" data-site-text="contact_form_intro">اگر درباره همکاری، پروژه‌ها یا فرصت‌های کاری سؤالی داری، خوشحال می‌شوم پیام تو را بخوانم.</p>
       </div>
-      
-        
-      
+
+
+
       <p id="contact-status" class="form-flash hidden" role="status"></p>
       <!-- csrf: برای نسخه‌ی استاتیک لازم نیست (API بدون کوکی کار می‌کند) -->
       <div class="hp-field" aria-hidden="true">
@@ -445,7 +335,7 @@
         <input name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="مثلاً: علی رضایی" class="field">
         <span class="field-error" data-error-for="name"></span>
       </label>
-      
+
       <label class="block mb-4">
         <span class="block text-sm text-[#E5E7EB] mb-1">آدرس ایمیل</span>
         <input name="email" type="email" required maxlength="120" autocomplete="email" dir="ltr" placeholder="name@example.com" class="field" style="text-align:left;">
@@ -473,7 +363,7 @@
     <div class="max-w-6xl mx-auto px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
       <p class="text-sm text-[#7B7F86]" data-site-text="footer_follow">من را در شبکه‌های اجتماعی دنبال کنید</p>
       <div class="flex gap-4">
-        
+
         <a href="https://instagram.com/py_.y5" target="_blank" rel="noopener noreferrer"
           class="w-10 h-10 rounded-full bg-[#23262F] flex items-center justify-center hover:bg-[#FF6A3D] transition" aria-label="اینستاگرام">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 text-white">
@@ -482,16 +372,16 @@
             <circle cx="17" cy="7" r="1" fill="currentColor" />
           </svg>
         </a>
-        
-        
+
+
         <a href="https://t.me/abolfazl_yousefi_dev" target="_blank" rel="noopener noreferrer"
           class="w-10 h-10 rounded-full bg-[#23262F] flex items-center justify-center hover:bg-[#FF6A3D] transition" aria-label="تلگرام">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 text-white">
             <path d="M21 4L3 11l5 2 2 6 3-4 4 3 4-14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
           </svg>
         </a>
-        
-        
+
+
         <a href="https://www.linkedin.com/in/abolfazl-yousefi-249a7b217/" target="_blank" rel="noopener noreferrer"
           class="w-10 h-10 rounded-full bg-[#23262F] flex items-center justify-center hover:bg-[#FF6A3D] transition" aria-label="لینکدین">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 text-white">
@@ -500,8 +390,8 @@
             <path d="M10 10h3v2.5h.1A3.3 3.3 0 0116 9c3 0 4 1.9 4 4.5V20h-4v-5.1c0-1.2-.1-2.9-1.8-2.9-1.8 0-2.2 1.3-2.2 2.8V20h-4V10z" fill="currentColor" />
           </svg>
         </a>
-        
-        
+
+
         <a href="https://github.com/abolfazlyousefi5" target="_blank" rel="noopener noreferrer"
           class="w-10 h-10 rounded-full bg-[#23262F] flex items-center justify-center hover:bg-[#FF6A3D] transition" aria-label="گیت‌هاب">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 text-white">
@@ -510,7 +400,7 @@
               fill="currentColor" />
           </svg>
         </a>
-        
+
       </div>
     </div>
 
@@ -545,7 +435,7 @@
   <script src="js/home-preview.js" defer></script>
   <script src="js/contact-form.js"></script>
   <script src="js/ui-plus.js"></script>
-  <script src="js/particle-background.js" defer></script> 
+  <script src="js/particle-background.js" defer></script>
 
   <!-- استک دکمه‌های شناور: واتساپ + بازگشت به بالا -->
   <div id="float-stack">
@@ -557,6 +447,6 @@
       <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg>
     </a>
   </div>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad0dc56ef08b85',t:'MTc5NzQxNzQ1Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad0dc56ef08b85',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad1028e9052dc3',t:'MTc5NzQxNzU1NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad1028e9052dc3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad0dc56ef08b85',t:'MTc5NzQxNzQ1Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad0dc56ef08b85',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ad1e36cc5a0e55',t:'MTc5NzQxODEzMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ad1e36cc5a0e55',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 
 </html>
