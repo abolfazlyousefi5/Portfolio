@@ -256,6 +256,12 @@
   background: var(--hp-accent-wash);
   color: var(--accent);
 }
+.home-page .home-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 17px;
+}
+.home-page .home-more-wrap .home-more-link { min-height: 40px; align-items: center; }
 .home-page #home-blog { padding-top: 31px; padding-bottom: 42px; }
 .home-page #home-blog-list { gap: 13px; }
 .home-page .home-preview-card {
