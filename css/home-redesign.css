@@ -398,7 +398,7 @@ html[lang="en"] .home-page #contact { text-align: left; }
     border-radius: 22px;
     text-align: center;
   }
-  #home.home-redesign .hr-copy { display: flex; flex-direction: column; align-items: center; }
+  #home.home-redesign .hr-copy { order: 1; display: flex; flex-direction: column; align-items: center; }
   #home.home-redesign .hr-eyebrow { margin-bottom: 12px; }
   #home.home-redesign .hr-title { font-size: clamp(39px, 11vw, 54px); }
   #home.home-redesign .hr-typing-line { margin: 3px 0; font-size: 16px; }
@@ -410,7 +410,7 @@ html[lang="en"] .home-page #contact { text-align: left; }
   #home.home-redesign .hr-resume-links { justify-content: center; margin-bottom: 13px; }
   #home.home-redesign .hr-skills { justify-content: center; }
   #home.home-redesign .hr-metrics { justify-content: center; width: min(100%, 350px); margin-top: 15px; }
-  #home.home-redesign .hr-visual { order: 2; width: 100%; min-height: 205px; }
+  #home.home-redesign .hr-visual { order: 0; width: 100%; min-height: 205px; }
   #home.home-redesign .hr-ring { width: 175px; }
   #home.home-redesign .hr-portrait { width: 146px; }
   #home.home-redesign .hr-project-card { top: 7px; }
