@@ -436,7 +436,57 @@ html[lang="en"] .home-page #contact { text-align: left; }
   .home-page #about { grid-template-columns: 1fr; gap: 20px; padding: 23px !important; }
   .home-page #contact .grid { grid-template-columns: 1fr; gap: 11px; }
 }
+@media (max-width: 700px) {
+  /* Keep the short About panel genuinely single-column on narrow phones. */
+  .home-page #about.home-about {
+    width: min(100% - 28px, 560px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 21px 19px !important;
+    margin: 12px auto 18px;
+    border-radius: 18px;
+  }
+  .home-page #about.home-about .home-about-copy { min-width: 0; }
+  .home-page #about.home-about .home-section-kicker { margin-bottom: 5px; font-size: 10px; }
+  .home-page #about.home-about h2 {
+    max-width: 24ch;
+    margin: 0 0 8px !important;
+    font-size: clamp(21px, 6.2vw, 25px) !important;
+    line-height: 1.62;
+    letter-spacing: -.025em;
+    overflow-wrap: normal;
+  }
+  .home-page #about.home-about p {
+    max-width: 100%;
+    margin: 0 0 13px !important;
+    font-size: 13px;
+    line-height: 2.05;
+    text-wrap: pretty;
+    overflow-wrap: normal;
+  }
+  .home-page #about.home-about .home-more-link { min-height: 38px; }
+  .home-page #about.home-about .home-about-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    min-width: 0;
+  }
+  .home-page #about.home-about .home-about-facts > div {
+    min-width: 0;
+    min-height: 68px;
+    padding: 10px 9px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    text-align: center;
+  }
+  .home-page #about.home-about .home-about-facts > div:last-child { grid-column: 1 / -1; flex-direction: row; gap: 8px; }
+  .home-page #about.home-about .home-about-facts strong { font-size: 17px; line-height: 1.4; }
+  .home-page #about.home-about .home-about-facts span { font-size: 10px; line-height: 1.5; }
+}
 @media (max-width: 390px) {
+  .home-page #about.home-about { padding: 19px 16px !important; }
+  .home-page #about.home-about h2 { font-size: 22px !important; }
   #home.home-redesign.home-compact { padding-inline: 16px !important; }
   #home.home-redesign .hr-actions { gap: 7px; }
   #home.home-redesign .hr-button { padding-inline: 11px; font-size: 11px; }
